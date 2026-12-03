@@ -66,7 +66,7 @@
 <label class="sp" for="simSP"><span data-i18n="k26">Set point</span> <input id="simSP" max="0.7" min="0.4" step="0.01" type="range" value="0.5"/><output id="simSPout">0.50</output></label>
 <button class="ctl" data-i18n="k27" id="simReset">Reset</button>
 </div>
-<p class="sim-note" data-i18n="k28">A browser replica of my AVEVA tank model with the same PI tuning (Kc 16.6, τI 264 s, 2 s step). It reproduces the AVEVA results to within a few percent: 0.75 cm peak error with the controller, 6.4 cm without. Runs 20× faster than real time.</p>
+<p class="sim-note" data-i18n="k28">A browser replica of my AVEVA tank model with the same PI tuning (Kc 16.6, τI 264 s, 2 s step).</p>
 </section>
 </div></header>
 <section class="band room" id="twin"><div class="wrap">
@@ -82,7 +82,6 @@
 <div class="kpis">
 <div class="kpi"><b>6.5 → 0.8 cm</b><span data-i18n="k32">peak level error after a feed-pressure upset</span></div>
 <div class="kpi"><b>2 s</b><span data-i18n="k34">control step, lock-step with the model</span></div>
-<div class="kpi"><b>100 %</b><span data-i18n="k35">repeatable: identical results run after run</span></div>
 </div>
 <div class="duo">
 <figure class="plot"><img alt="Open-loop run: the valve stays fixed and the tank level drifts after the feed pressure rises." loading="lazy" src="assets/img/twin-open-loop.webp"/><figcaption data-i18n="k36"><b style="background:#ef4444"></b>AVEVA, valve fixed: the level drifts after the upset at 120 s.</figcaption></figure>
