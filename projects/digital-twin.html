@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python–AVEVA Digital Twin Demonstrator | Mustafa A. Y. Adam</title>
+<meta name="description" content="A demonstrator that connects Python to a dynamic tank model in AVEVA Process Simulation 2025. Python advances the model every 2 s, runs a PI level controll">
+<meta name="author" content="Mustafa A. Y. Adam">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Python–AVEVA Digital Twin Demonstrator | Mustafa A. Y. Adam">
+<meta property="og:description" content="A demonstrator that connects Python to a dynamic tank model in AVEVA Process Simulation 2025. Python advances the model every 2 s, runs a PI level controll">
+<meta property="og:image" content="https://mustafaeng.tech/assets/img/hero-twin.webp">
+<meta property="og:url" content="https://mustafaeng.tech/projects/digital-twin.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mustafaeng.tech/projects/digital-twin.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<meta name="theme-color" content="#1A3A8F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,700;0,800;1,700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="../assets/css/site.css" rel="stylesheet">
+
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+<div id="top"></div>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../"><b>Mustafa A. Y. Adam</b><span data-i18n="brand.sub">Process Engineering</span></a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="tr" aria-pressed="false" aria-label="Türkçe" lang="tr">TR</button><button type="button" data-l="ar" aria-pressed="false" aria-label="العربية" lang="ar">ع</button></div>
+<button class="menu" type="button" aria-controls="links" aria-expanded="false" data-i18n="nav.menu">Menu</button>
+<nav class="links" id="links" aria-label="Main">
+<a href="../index.html#about" data-i18n="nav.about">About</a>
+<a href="../projects.html" aria-current="page" data-i18n="nav.projects">Projects</a>
+<a href="../index.html#capabilities" data-i18n="nav.capabilities">Capabilities</a>
+<a href="../index.html#leadership" data-i18n="nav.leadership">Leadership</a>
+<a href="../index.html#education" data-i18n="nav.education">Education</a>
+<a class="btn primary" href="mailto:mustafa.a.y.adam@gmail.com?subject=CV%20request" data-i18n="nav.cv">Request CV</a>
+</nav>
+</div></header>
+
+<main id="main">
+<header class="case-head"><div class="wrap">
+<p class="crumb"><a href="../" data-i18n="crumb.home">Home</a> / <a href="../projects.html" data-i18n="crumb.projects">Projects</a></p>
+<div class="tagrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><span class="tag ind" data-i18n="tag.ind">Individual project</span><span class="tag">Nov 2026</span></div>
+<h1>Python–AVEVA Digital Twin Demonstrator</h1><p class="sub">Closed-loop level control of a dynamic AVEVA Process Simulation model, driven step by step from Python</p>
+<div class="case-grid" style="margin-top:32px"><div><p class="lead">A demonstrator that connects Python to a dynamic tank model in AVEVA Process Simulation 2025. Python advances the model every 2 s, runs a PI level controller around it and logs every step to SQLite, with live dashboards. It is the core loop of a digital twin, built and tested on a simulated plant.</p><p class="lang-note" hidden></p></div>
+<dl class="facts"><div><dt data-i18n="m.type">Project type</dt><dd>Individual project</dd></div><div><dt data-i18n="m.period">Period</dt><dd>November 2026</dd></div><div><dt data-i18n="m.software">Software</dt><dd>AVEVA Process Simulation 2025 (dynamic), Python, SQLite, matplotlib, Streamlit</dd></div><div><dt data-i18n="m.status">Status</dt><dd>Completed demonstrator; code public on GitHub</dd></div></dl></div>
+</div></header>
+<section class="cs"><div class="wrap"><div class="case-grid"><div class="body"><h2 class="h2"><span class="i">01</span><span data-i18n="cs.objective">Engineering problem and objective</span></h2><p>Show that a process simulator can be driven step by step from external code, the way a digital twin is fed by a plant, and that a controller tuned from first principles holds the tank level through a feed disturbance and follows a set-point change.</p></div><div></div></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">02</span><span data-i18n="cs.process">Process description</span></h2><div class="body"><p>A single tank with a feed stream and an outlet valve <b>V2</b>. The level controller <b>LIC</b> measures the tank level and moves V2. The test sequence is the same in every run:</p><ol class='steps'><li>Start from a saved steady state (inflow equals outflow, level 50 % of 2 m).</li><li>At t = 120 s the feed pressure rises by 50 kPa, so the inflow rises from 0.976 to 1.097 kg/s (+12 %).</li><li>At t = 600 s the level set point steps from 0.50 to 0.60.</li><li>Compare a run with V2 fixed (no control) against a run with the PI controller on.</li></ol></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">03</span><span data-i18n="cs.contrib">Contribution</span></h2><div class="attrib solo" style=grid-template-columns:1fr><div class="me"><h3 data-i18n="cs.mine">My contribution</h3><p>This is an individual project. I built the dynamic AVEVA model, derived the plant gains, designed and tuned the controller, wrote the Python bridge, logging and dashboards, and ran and analysed the tests.</p></div></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">04</span><span data-i18n="cs.method">Methodology and software</span></h2><div class="body"><ul class='pts'><li><b>Model:</b> dynamic tank model in AVEVA Process Simulation 2025, with an initialisation run that holds the plant until inflow equals outflow and saves that state as the start snapshot.</li><li><b>Coupling:</b> Python drives the model through AVEVA's .NET Scripting Interface, stepping it every 2 s in lock-step with the controller.</li><li><b>Control:</b> velocity-form PI controller with proportional action on the measurement, tuned with SIMC rules from first-principles plant gains (Kc 16.6, τI 264 s).</li><li><b>Data:</b> every step written to SQLite; a live matplotlib dashboard and a Streamlit browser dashboard read from it.</li></ul></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">05</span><span data-i18n="cs.results">Results and key findings</span></h2><div class="body"><table class="results"><thead><tr><th data-i18n="cs.th.item">Result</th><th data-i18n="cs.th.value">Value</th><th data-i18n="cs.th.status">Status</th></tr></thead><tbody><tr><td>Inflow disturbance (feed pressure +50 kPa at t = 120 s)<span class="src">Fig. DT.2 inflow trace; dashboard readout in Fig. DT.1</span></td><td class="v">0.976 → 1.097 kg/s (+12 %)</td><td><span class="st checked" data-i18n="st.checked">Checked</span></td></tr><tr><td>Peak level error, no control (before the set-point step)<span class="src">Fig. DT.2: level rises from 0.50 to about 0.53 of 2 m by t = 600 s</span></td><td class="v">6.5 cm</td><td><span class="st checked" data-i18n="st.checked">Checked</span></td></tr><tr><td>Peak level error, PI controller on<span class="src">Run KPIs “max_dev_cm 0.76” at the end of Fig. DT.1</span></td><td class="v">0.8 cm (0.76 cm logged)</td><td><span class="st checked" data-i18n="st.checked">Checked</span></td></tr><tr><td>Reduction in peak level error<span class="src">(6.5 − 0.8) / 6.5 = 0.877</span></td><td class="v">≈ 88 %</td><td><span class="st checked" data-i18n="st.checked">Checked</span></td></tr><tr><td>Level held within ±2 cm of set point after the disturbance<span class="src">Run KPIs “settling 0 s (never left the band)”, |e| < 0.01 of 2 m</span></td><td class="v">Yes, never left the band</td><td><span class="st checked" data-i18n="st.checked">Checked</span></td></tr><tr><td>Integral of absolute error (IAE), PI on vs no control<span class="src">Run logs; open-loop IAE to be added to the page</span></td><td class="v">≈ 86 % lower</td><td><span class="st reported" data-i18n="st.reported">Reported</span></td></tr><tr><td>Run speed<span class="src">1,200 s simulated in 262 s wall time (run KPIs in Fig. DT.1)</span></td><td class="v">4.6× faster than real time</td><td><span class="st checked" data-i18n="st.checked">Checked</span></td></tr></tbody></table><p class="note" style="margin-top:16px" data-i18n="cs.status.note"><b>Checked</b>: confirmed against the project files or a figure on this page. <b>Reported</b>: taken from the project report or model output and still being reconciled; not yet independent evidence.</p><div style=height:24px></div><p>The difficult part was not the controller. The model drifted when it was switched to Dynamics, so every run now starts from a saved, balanced snapshot. With that in place, the SIMC-tuned controller held the level through the disturbance and then followed the set-point step.</p><p class='note'>An honest label: this is a demonstrator. The plant is the simulation itself; the same loop is built to take real sensor data next.</p></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">06</span><span data-i18n="cs.figures">Figures and technical evidence</span></h2><div class="figs"><div class="wide"><figure class="fig r-16x9" data-src="assets/media/digital_twin_screen.mp4"><div class="frame"><video controls muted playsinline preload="none" poster="../assets/img/twin-poster.webp" src="../assets/media/digital_twin_screen.mp4" aria-label="Screen recording: Python stepping a dynamic AVEVA Process Simulation tank model with a PI controller while a live dashboard plots level, valve and flows."></video></div><figcaption><b>Fig. DT.1</b> — Recorded closed-loop run (time-lapsed): live dashboard (left), AVEVA Process Simulation model (top right), Python loop (bottom right).</figcaption></figure></div><div class=""><figure class="fig r-free" data-src="assets/img/twin-open-loop.webp"><div class="frame"><a class="zoom" href="../assets/img/twin-open-loop.webp"><img src="../assets/img/twin-open-loop.webp" alt="Open-loop run: the valve stays fixed and the tank level drifts after the feed pressure rises." loading="lazy" decoding="async" width="1080" height="960"></a></div><figcaption><b>Fig. DT.2</b> — AVEVA, valve V2 fixed (no control): after the disturbance at 120 s the level drifts away from the set point.</figcaption></figure></div><div class=""><figure class="fig r-free" data-src="assets/img/twin-closed-loop.webp"><div class="frame"><a class="zoom" href="../assets/img/twin-closed-loop.webp"><img src="../assets/img/twin-closed-loop.webp" alt="Closed-loop run: the PI controller opens the valve and holds the level, then tracks a set-point step at 600 s." loading="lazy" decoding="async" width="1080" height="960"></a></div><figcaption><b>Fig. DT.3</b> — AVEVA, PI controller on: the level holds through the disturbance, then follows the set-point step at 600 s.</figcaption></figure></div><div class=""><figure class="fig r-16x9" data-planned="true" data-src="assets/img/projects/digital-twin/pid.webp"><div class="frame"><!-- planned figure: save the image at assets/img/projects/digital-twin/pid.webp and rebuild --><div class="ph" role="img" aria-label="Planned figure: P&amp;amp;ID, to be added"><span class="ph-card"><span class="ph-k">Fig. DT.4 · planned figure</span><span class="ph-t">P&amp;ID — to be added</span><span class="ph-n">Figure in preparation from the project files.</span></span><span class="ph-tb" aria-hidden="true"><span>P&amp;ID</span><span>AutoCAD</span></span></div></div><figcaption><b>Fig. DT.4</b> — P&amp;ID of the demonstrator: tank, feed, outlet valve V2 and level loop LIC.</figcaption></figure></div><div class=""><figure class="fig r-16x9" data-planned="true" data-src="assets/img/projects/digital-twin/architecture.webp"><div class="frame"><!-- planned figure: save the image at assets/img/projects/digital-twin/architecture.webp and rebuild --><div class="ph" role="img" aria-label="Planned figure: Architecture diagram, to be added"><span class="ph-card"><span class="ph-k">Fig. DT.5 · planned figure</span><span class="ph-t">Architecture diagram — to be added</span><span class="ph-n">Figure in preparation from the project files.</span></span><span class="ph-tb" aria-hidden="true"><span>Architecture diagram</span><span>Technical diagram</span></span></div></div><figcaption><b>Fig. DT.5</b> — Data flow of the demonstrator: Python ↔ AVEVA Scripting Interface ↔ SQLite ↔ dashboards.</figcaption></figure></div></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">B</span>Original implementation vs browser demonstrator</h2><div class="attrib"><div class="me"><h3>A · Original: Python driving AVEVA</h3><p>The results and figures above come from the original implementation: Python stepping the real AVEVA Process Simulation model through the Scripting Interface. Fig. DT.1 is a screen recording of one run.</p></div><div><h3>B · Browser demonstrator: a replica for visitors</h3><p>The interactive panel below is a simplified JavaScript replica written for this website. It uses the same PI tuning, but it is not the AVEVA model and its numbers are illustrative only.</p></div></div><section aria-label="Interactive level control demonstrator" class="sim" id="sim">
+<h3 class="h3" data-i18n="k12">Browser demonstrator: try the level controller</h3><p class="muted" data-i18n="k13">Hit the feed with a disturbance, move the set point or switch the controller off.</p>
+<div class="sim-body">
+<div class="plant"><svg aria-label="Tank with feed, outlet valve V2 and level controller LIC" role="img" viewBox="0 0 300 285"></svg></div>
+<div class="trend"><canvas aria-label="Trend of tank level, set point and valve opening over the last 1200 seconds"></canvas>
+<div class="legend"><span><i style="background:#1A3A8F"></i><span data-i18n="k14">Level</span></span><span><i style="background:#64748B"></i><span data-i18n="k15">Set point</span></span><span><i style="background:#4A90D9"></i><span data-i18n="k16">Valve opening</span></span></div></div>
+</div>
+<div class="readout">
+<div><b id="rT">0 s</b><span data-i18n="k17">simulated time</span></div><div><b id="rL">50.0 %</b><span data-i18n="k18">tank level</span></div><div><b id="rE">0.0 cm</b><span data-i18n="k19">error from set point</span></div>
+<div><b id="rV">69 %</b><span data-i18n="k20">valve V2 opening</span></div><div><b id="rF">0.976</b><span data-i18n="k21">feed, kg/s</span></div><div><b id="rI">0.0</b><span data-i18n="k22">integral abs. error</span></div>
+</div>
+<div class="controls">
+<button class="ctl" id="simRun" type="button">Pause</button>
+<button class="ctl warn" id="simUpset" type="button">Feed disturbance +50 kPa</button>
+<label class="switch"><input checked id="simPI" type="checkbox"><span data-i18n="k25">PI controller</span></label>
+<label class="sp" for="simSP"><span data-i18n="k26">Set point</span> <input id="simSP" max="0.7" min="0.4" step="0.01" type="range" value="0.5"><output id="simSPout">0.50</output></label>
+<button class="ctl" id="simReset" type="button">Reset</button>
+</div>
+<p class="note" data-i18n="k28">This is a simplified JavaScript replica for visitors. It uses the same PI tuning as the AVEVA model (Kc 16.6, τI 264 s, 2 s step), but it is not the AVEVA model and its numbers are illustrative.</p>
+</section></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">07</span><span data-i18n="cs.refs">References and links</span></h2><ol class="refs"><li><a href="https://github.com/mustafaChemEng/aps-python-digital-twin">Code and results on GitHub: mustafaChemEng/aps-python-digital-twin</a></li><li><a href="../blog.html#pi-loop">Note: Closing a PI loop around a dynamic AVEVA model from Python</a></li></ol></div></section>
+<div class="wrap"><nav class="pager" aria-label="Projects"><span></span><a class="next" href="power-to-methane.html"><span data-i18n="cs.next">Next project</span><b>Power-to-Methane Facility with DAC-TVSA Heat Integration</b></a></nav></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Mustafa A. Y. Adam</b><br><span data-i18n="foot.line">Chemical Engineering · B.Sc. expected January 2027</span></div>
+<nav aria-label="Footer">
+<a href="../projects.html" data-i18n="foot.projects">All projects</a>
+<a href="../blog.html" data-i18n="foot.notes">Notes</a>
+<a href="../work.html" data-i18n="foot.work">Work with me</a>
+<a href="https://github.com/mustafaChemEng">GitHub</a>
+<a href="https://www.linkedin.com/in/mustafa-adam-2b5624257">LinkedIn</a>
+<a href="#top" data-i18n="foot.top">Back to top</a>
+</nav>
+<div>© <span id="year">2026</span> Mustafa A. Y. Adam</div>
+</div></footer>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/sim.js"></script>
+</body>
+</html>

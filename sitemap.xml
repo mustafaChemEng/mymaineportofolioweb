@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://mustafaeng.tech/</loc><lastmod>2026-11-22</lastmod><priority>1.00</priority></url>
-<url><loc>https://mustafaeng.tech/projects.html</loc><lastmod>2026-11-22</lastmod><priority>0.90</priority></url>
-<url><loc>https://mustafaeng.tech/work.html</loc><lastmod>2026-11-22</lastmod><priority>0.60</priority></url>
-<url><loc>https://mustafaeng.tech/blog.html</loc><lastmod>2026-11-22</lastmod><priority>0.60</priority></url>
+<url><loc>https://mustafaeng.tech/</loc><lastmod>2026-12-12</lastmod><priority>1.00</priority></url>
+<url><loc>https://mustafaeng.tech/projects.html</loc><lastmod>2026-12-12</lastmod><priority>0.90</priority></url>
+<url><loc>https://mustafaeng.tech/projects/digital-twin.html</loc><lastmod>2026-12-12</lastmod><priority>0.80</priority></url>
+<url><loc>https://mustafaeng.tech/projects/power-to-methane.html</loc><lastmod>2026-12-12</lastmod><priority>0.80</priority></url>
+<url><loc>https://mustafaeng.tech/projects/green-urea.html</loc><lastmod>2026-12-12</lastmod><priority>0.80</priority></url>
+<url><loc>https://mustafaeng.tech/projects/bio-smr.html</loc><lastmod>2026-12-12</lastmod><priority>0.80</priority></url>
+<url><loc>https://mustafaeng.tech/projects/biogas-psa.html</loc><lastmod>2026-12-12</lastmod><priority>0.80</priority></url>
+<url><loc>https://mustafaeng.tech/projects/safawater.html</loc><lastmod>2026-12-12</lastmod><priority>0.80</priority></url>
+<url><loc>https://mustafaeng.tech/projects/sharbot.html</loc><lastmod>2026-12-12</lastmod><priority>0.80</priority></url>
+<url><loc>https://mustafaeng.tech/blog.html</loc><lastmod>2026-12-12</lastmod><priority>0.60</priority></url>
+<url><loc>https://mustafaeng.tech/work.html</loc><lastmod>2026-12-12</lastmod><priority>0.50</priority></url>
 </urlset>

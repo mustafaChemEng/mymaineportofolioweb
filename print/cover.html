@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mustafa A. Y. Adam — Portfolio 2027 — print cover</title>
+<!--
+  Print cover A (front) and back cover.
+  Trim: A4, 210 x 297 mm. Bleed: 3 mm each side, so each page is 216 x 303 mm.
+  Build the PDF with:  node tools/print.js   (writes print/cover.pdf with TrimBox/BleedBox set)
+  Flowsheet slot: replace the placeholder by saving a vector SVG or an image at least
+  2,480 px wide as print/flowsheet.svg (or .png) and setting FLOWSHEET below. Never enlarge a screenshot.
+-->
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-400-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;src:url(fonts/barlow-700.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:800;src:url(fonts/barlow-800.woff2) format("woff2")}
+@page{size:216mm 303mm;margin:0}
+:root{--navy:#1A3A8F;--royal:#2952B5;--sky:#4A90D9;--ink:#0F172A;--slate:#64748B;--rule:rgba(15,23,42,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:Barlow,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:216mm;height:303mm;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+/* .trim is the finished A4 area; everything important stays 15 mm inside it */
+.trim{position:absolute;left:3mm;top:3mm;width:210mm;height:297mm}
+.art{position:absolute;inset:0;width:216mm;height:303mm}
+.th{display:inline-block;width:.12em}
+.k{font:500 7.5pt/1 Barlow;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+.top{position:absolute;left:18mm;right:18mm;top:18mm;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:3mm;border-bottom:.5pt solid var(--rule)}
+
+/* flowsheet slot */
+.flow{position:absolute;left:18mm;right:18mm;top:34mm;height:102mm}
+.flow img,.flow object{width:100%;height:100%;object-fit:contain}
+.slot{width:100%;height:100%;border:.5pt solid rgba(26,58,143,.45);display:grid;place-items:center;
+  background-image:linear-gradient(rgba(26,58,143,.08) .25pt,transparent .25pt),linear-gradient(90deg,rgba(26,58,143,.08) .25pt,transparent .25pt);background-size:8mm 8mm}
+.slot div{background:#fff;border:.5pt solid rgba(26,58,143,.45);padding:4mm 6mm;text-align:center}
+.slot b{display:block;font:800 9pt/1.3 Barlow;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.slot span{display:block;font:400 7.5pt/1.4 Barlow;color:var(--slate);margin-top:1.5mm}
+
+/* name block */
+.who{position:absolute;left:18mm;right:18mm;top:178mm}
+.name{font:800 64pt/.94 Barlow;letter-spacing:.015em;text-transform:uppercase;color:var(--navy)}
+.focus{margin-top:9mm;padding-top:4mm;border-top:.75pt solid var(--navy);max-width:150mm}
+.id{font:700 9pt/1 Barlow;letter-spacing:.18em;text-transform:uppercase;color:var(--royal)}
+.desc{font:500 11.5pt/1.35 Barlow;color:var(--ink);margin-top:2.6mm}
+.acad{font:400 9.5pt/1.35 Barlow;color:var(--slate);margin-top:1.6mm}
+
+/* back cover */
+.b-who{position:absolute;left:18mm;right:18mm;top:30mm}
+.b-name{font:800 24pt/1 Barlow;letter-spacing:.015em;text-transform:uppercase;color:var(--navy)}
+.b-who .acad{margin-top:2.4mm}
+.b-areas{position:absolute;left:18mm;right:18mm;top:66mm;border-top:.5pt solid var(--rule)}
+.b-areas li{list-style:none;display:flex;gap:6mm;padding:3.2mm 0;border-bottom:.5pt solid var(--rule);font:500 10.5pt/1.3 Barlow}
+.b-areas li i{font:700 8pt/1.6 Barlow;font-style:normal;color:var(--royal);letter-spacing:.08em;width:8mm}
+.b-st{position:absolute;left:18mm;top:136mm;max-width:120mm;font:500 15pt/1.35 Barlow;color:var(--navy)}
+.b-qr{position:absolute;left:calc(18mm - 3.64mm);bottom:calc(24mm - 3.64mm);display:flex;gap:7mm;align-items:flex-end}
+.b-qr img{width:30mm;height:30mm;display:block} /* SVG includes a 4-module quiet zone */
+.b-qr .u{font:700 13pt/1 Barlow;color:var(--navy)}
+.b-qr > div{padding-bottom:3.64mm}
+.b-qr .n{font:400 8.5pt/1.4 Barlow;color:var(--slate);margin-top:2mm;max-width:70mm}
+.b-ed{position:absolute;right:18mm;bottom:24mm;text-align:right}
+</style>
+</head>
+<body>
+
+<!-- FRONT: Cover A -->
+<section class="page">
+  <svg class="art" viewBox="0 0 216 303" aria-hidden="true">
+    <!-- restrained arc: one thin navy stroke; its ends run past the bleed edge so no sliver is left at the trim -->
+    <path d="M 140 306 A 170 170 0 0 0 219 150" fill="none" stroke="#1A3A8F" stroke-width=".35" opacity=".6"/>
+    <!-- URL: baseline at 791 pt from the top of the trim (279.05 mm), i.e. 282.05 mm on the bleed page -->
+    <text x="21" y="282.05" font-family="Barlow" font-weight="700" font-size="3.53" fill="#1A3A8F">mustafaeng.tech</text>
+  </svg>
+  <div class="trim">
+    <div class="top"><span class="k">Engineering portfolio</span><span class="k">Edition 2027</span></div>
+    <div class="flow" id="flow">
+      <!-- PLACEHOLDER: integrated flowsheet. Replace with a vector or >= 2,480 px source. -->
+      <div class="slot"><div><b>Flowsheet — to be added</b><span>Integrated AVEVA Process Simulation flowsheet · vector, or an image at least 2,480 px wide</span></div></div>
+    </div>
+    <div class="who">
+      <h1 class="name">Mustafa<br>A.<span class="th"></span>Y. Adam</h1>
+      <div class="focus">
+        <p class="id">Process Engineering</p>
+        <p class="desc">Process Design · Simulation · Control · Digital Twins &amp; Automation</p>
+        <p class="acad">Chemical Engineering · B.Sc. expected January 2027</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BACK -->
+<section class="page">
+  <div class="trim">
+    <div class="top"><span class="k">Engineering portfolio</span><span class="k">Edition 2027</span></div>
+    <div class="b-who">
+      <p class="b-name">Mustafa A.<span class="th"></span>Y. Adam</p>
+      <p class="acad">Chemical Engineering · B.Sc. expected January 2027 · Bolu Abant İzzet Baysal University</p>
+    </div>
+    <ol class="b-areas">
+      <li><i>01</i>Process Design</li>
+      <li><i>02</i>Process Simulation</li>
+      <li><i>03</i>Process Control</li>
+      <li><i>04</i>Digital Twins</li>
+      <li><i>05</i>Automation</li>
+    </ol>
+    <p class="b-st">I develop engineering solutions through process design, simulation, control and digital twin technologies.</p>
+    <div class="b-qr">
+      <img src="qr-mustafaeng-tech.svg" alt="QR code to https://mustafaeng.tech">
+      <div><p class="u">mustafaeng.tech</p><p class="n">Case studies, figures and the browser demonstrator of the digital twin.</p></div>
+    </div>
+    
+  </div>
+</section>
+</body>
+</html>

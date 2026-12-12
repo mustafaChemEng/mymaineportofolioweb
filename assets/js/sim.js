@@ -1,7 +1,7 @@
 // Browser replica of the AVEVA tank model used in the Python digital twin.
 // Same PI tuning (Kc 16.58, tauI 264 s, dt 2 s, P on measurement), same 5 s valve lag.
 // Plant: rho*A*H = 1559 kg, inflow 0.976 kg/s (1.097 kg/s after +50 kPa feed upset),
-// outflow = c * valve * sqrt(level), fitted to the AVEVA run (open loop 6.4 cm, closed loop 0.75 cm).
+// outflow = c * valve * sqrt(level). A simplified replica for visitors: illustrative, not the AVEVA model.
 {
   const root = document.getElementById('sim');
   if (root) {
@@ -49,27 +49,27 @@
       const lvl = s.L, top = 40, bot = 250, y = bot - (bot - top) * lvl, ysp = bot - (bot - top) * s.sp;
       const op = Math.round(s.ua * 100), upset = s.fin > 1;
       els.svg.innerHTML = `
-        <defs><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43c6e0" stop-opacity=".75"/><stop offset="1" stop-color="#3d6bff" stop-opacity=".85"/></linearGradient>
+        <defs>
         <clipPath id="tk"><rect x="80" y="${top}" width="110" height="${bot - top}" rx="16"/></clipPath></defs>
-        <path d="M10 70H80" stroke="${upset ? '#ef4444' : '#7c9bff'}" stroke-width="5"/>
+        <path d="M10 70H80" stroke="${upset ? '#B42318' : '#1A3A8F'}" stroke-width="4"/>
         <text x="10" y="58">${T('x_feed')}</text>
         <text class="lbl" x="10" y="92">${s.fin.toFixed(3)} kg/s</text>
-        ${upset ? '<text x="10" y="110" fill="#ff8a8a" style="fill:#ff8a8a">+50 kPa</text>' : ''}
-        <rect x="80" y="${top}" width="110" height="${bot - top}" rx="16" fill="#0b1430" stroke="#c9d3e6" stroke-width="2"/>
-        <rect x="80" y="${y}" width="110" height="${bot - y}" fill="url(#wat)" clip-path="url(#tk)"/>
-        <path d="M80 ${ysp}H190" stroke="#fff" stroke-dasharray="5 4" stroke-width="1.5" opacity=".8"/>
+        ${upset ? '<text x="10" y="110" style="fill:#B42318">+50 kPa</text>' : ''}
+        <rect x="80" y="${top}" width="110" height="${bot - top}" rx="16" fill="#fff" stroke="#0F172A" stroke-width="1.5"/>
+        <rect x="80" y="${y}" width="110" height="${bot - y}" fill="#4A90D9" fill-opacity=".45" clip-path="url(#tk)"/>
+        <path d="M80 ${ysp}H190" stroke="#64748B" stroke-dasharray="5 4" stroke-width="1.5"/>
         <text class="lbl" x="196" y="${ysp + 4}">SP</text>
-        <text x="104" y="${Math.min(y + 22, bot - 8)}" fill="#fff">${(lvl * 100).toFixed(1)}%</text>
-        <path d="M190 232H230" stroke="#7c9bff" stroke-width="5"/>
-        <path d="M230 220V244L250 232Z M270 220V244L250 232Z" fill="#0b1430" stroke="#c9d3e6" stroke-width="2"/>
-        <path d="M250 232V206" stroke="#c9d3e6" stroke-width="2"/><rect x="241" y="198" width="18" height="9" fill="#c9d3e6"/>
-        <path d="M270 232H290" stroke="#7c9bff" stroke-width="5"/>
+        <text x="104" y="${Math.min(y + 22, bot - 8)}" style="fill:#1A3A8F;font-weight:700">${(lvl * 100).toFixed(1)}%</text>
+        <path d="M190 232H230" stroke="#1A3A8F" stroke-width="4"/>
+        <path d="M230 220V244L250 232Z M270 220V244L250 232Z" fill="#fff" stroke="#0F172A" stroke-width="1.5"/>
+        <path d="M250 232V206" stroke="#0F172A" stroke-width="1.5"/><rect x="241" y="198" width="18" height="9" fill="#0F172A"/>
+        <path d="M270 232H290" stroke="#1A3A8F" stroke-width="4"/>
         <text x="228" y="270">V2 ${op}%</text>
-        <circle cx="250" cy="120" r="22" fill="#0b1430" stroke="${els.pi.checked ? '#2bd17e' : '#525d70'}" stroke-width="2.5"/>
-        <path d="M228 120H272" stroke="${els.pi.checked ? '#2bd17e' : '#525d70'}" stroke-width="1"/>
+        <circle cx="250" cy="120" r="22" fill="#fff" stroke="${els.pi.checked ? '#1A3A8F' : '#64748B'}" stroke-width="2"/>
+        <path d="M228 120H272" stroke="${els.pi.checked ? '#1A3A8F' : '#64748B'}" stroke-width="1"/>
         <text x="237" y="116">LIC</text><text class="lbl" x="236" y="135">${els.pi.checked ? T('x_pion') : T('x_manual')}</text>
-        <path d="M190 120H228" stroke="#ef4444" stroke-dasharray="4 4" stroke-width="1.6"/>
-        <path d="M250 142V196" stroke="#ef4444" stroke-dasharray="4 4" stroke-width="1.6"/>`;
+        <path d="M190 120H228" stroke="#2952B5" stroke-dasharray="4 4" stroke-width="1.4"/>
+        <path d="M250 142V196" stroke="#2952B5" stroke-dasharray="4 4" stroke-width="1.4"/>`;
     }
     function drawTrend() {
       const cv = els.cv, r = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
@@ -79,7 +79,7 @@
       const t1 = Math.max(SPAN, s.t), t0 = t1 - SPAN;
       const lo = 0.4, hi = 0.75;
       const X = t => m.l + (t - t0) / SPAN * pw, Y = v => m.t + (1 - (v - lo) / (hi - lo)) * ph;
-      g.font = '12px Inter, sans-serif'; g.fillStyle = '#7d89a1'; g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1;
+      g.font = '12px Barlow, sans-serif'; g.fillStyle = '#64748B'; g.strokeStyle = 'rgba(15,23,42,.08)'; g.lineWidth = 1;
       for (let v = 0.4; v <= 0.751; v += 0.05) { const yy = Y(v); g.beginPath(); g.moveTo(m.l, yy); g.lineTo(W - m.r, yy); g.stroke(); g.fillText((v * 100).toFixed(0) + '%', 6, yy + 4); }
       const stepT = W < 520 ? 400 : 200;
       for (let t = Math.ceil(t0 / stepT) * stepT; t <= t1; t += stepT) { const xx = X(t); g.beginPath(); g.moveTo(xx, m.t); g.lineTo(xx, H - m.b); g.stroke(); g.fillText(t + ' s', xx - 14, H - 10); }
@@ -88,13 +88,12 @@
         s.hist.forEach((p, i) => { const xx = X(p[0]), yy = map(p[idx]); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); });
         g.stroke(); g.setLineDash([]);
       };
-      line(3, 'rgba(43,209,126,.55)', 1.5, [], v => m.t + (1 - v) * ph);
-      g.fillStyle = 'rgba(43,209,126,.8)'; g.textAlign = 'right';
+      line(3, 'rgba(74,144,217,.9)', 1.5, [], v => m.t + (1 - v) * ph);
+      g.fillStyle = '#4A90D9'; g.textAlign = 'right';
       [0, 50, 100].forEach(v => g.fillText('V ' + v + '%', W - 4, m.t + (1 - v / 100) * ph + (v === 100 ? 12 : v === 0 ? -4 : 4)));
       g.textAlign = 'left';
-      line(2, 'rgba(255,255,255,.75)', 1.5, [6, 5], Y);
-      const grd = g.createLinearGradient(m.l, 0, W, 0); grd.addColorStop(0, '#3d6bff'); grd.addColorStop(1, '#43c6e0');
-      line(1, grd, 3, [], Y);
+      line(2, '#64748B', 1.5, [6, 5], Y);
+      line(1, '#1A3A8F', 2.5, [], Y);
     }
     function readouts() {
       els.t.textContent = s.t + ' s';

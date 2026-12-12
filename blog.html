@@ -1,61 +1,61 @@
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Notes | Mustafa Adam</title>
-<meta content="Short engineering notes by Mustafa Ali Yahya Adam on simulation, control and design projects." name="description"/>
-<link href="favicon.ico" rel="icon"/>
-<meta content="#070b16" name="theme-color"/>
-<meta content="https://mustafaeng.tech/assets/img/twin-poster.webp" property="og:image"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="assets/css/site.css" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes | Mustafa A. Y. Adam</title>
+<meta name="description" content="Short engineering write-ups by Mustafa A. Y. Adam: what was built and what was learned.">
+<meta name="author" content="Mustafa A. Y. Adam">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Notes | Mustafa A. Y. Adam">
+<meta property="og:description" content="Short engineering write-ups by Mustafa A. Y. Adam: what was built and what was learned.">
+<meta property="og:image" content="https://mustafaeng.tech/assets/img/hero-twin.webp">
+<meta property="og:url" content="https://mustafaeng.tech/blog.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mustafaeng.tech/blog.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<meta name="theme-color" content="#1A3A8F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,700;0,800;1,700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="assets/css/site.css" rel="stylesheet">
+
 </head>
 <body>
-<nav class="nav"><div class="wrap">
-<a class="brand" href="index.html"><i>MA</i>Mustafa Adam</a>
-<div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true" aria-label="English">EN</button><button data-l="tr" aria-pressed="false" aria-label="Türkçe">TR</button><button data-l="ar" aria-pressed="false" lang="ar" aria-label="العربية">ع</button></div><button aria-controls="links" aria-expanded="false" class="menu" data-i18n="k0">Menu</button>
-<div class="links" id="links">
-<a data-i18n="k2" href="projects.html">Projects</a>
-<a data-i18n="k142" href="work.html">Work</a>
-<a aria-current="page" data-i18n="k4" href="blog.html">Notes</a>
-<a data-i18n="k11" href="assets/Mustafa_Adam_CV.pdf">CV</a>
-</div>
-</div></nav>
-<header class="band page-head"><div class="wrap">
-<h1 data-i18n="k4">Notes</h1>
-<p class="lead" data-i18n="k137">Short write-ups of what I built and what I learned.</p>
-<p class="lead lang-note" hidden></p>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+<div id="top"></div>
+<header class="nav"><div class="wrap">
+<a class="brand" href="./"><b>Mustafa A. Y. Adam</b><span data-i18n="brand.sub">Process Engineering</span></a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="tr" aria-pressed="false" aria-label="Türkçe" lang="tr">TR</button><button type="button" data-l="ar" aria-pressed="false" aria-label="العربية" lang="ar">ع</button></div>
+<button class="menu" type="button" aria-controls="links" aria-expanded="false" data-i18n="nav.menu">Menu</button>
+<nav class="links" id="links" aria-label="Main">
+<a href="index.html#about" data-i18n="nav.about">About</a>
+<a href="projects.html" data-i18n="nav.projects">Projects</a>
+<a href="index.html#capabilities" data-i18n="nav.capabilities">Capabilities</a>
+<a href="index.html#leadership" data-i18n="nav.leadership">Leadership</a>
+<a href="index.html#education" data-i18n="nav.education">Education</a>
+<a class="btn primary" href="mailto:mustafa.a.y.adam@gmail.com?subject=CV%20request" data-i18n="nav.cv">Request CV</a>
+</nav>
 </div></header>
-<main class="band"><div class="wrap">
-<article class="post">
-<div class="when">November 2026 · Control and digital twins</div>
-<h2>Closing a PI loop around a dynamic AVEVA model from Python</h2>
-<p>The hard part was not the controller. It was getting a steady starting point: the model drifted when switched to Dynamics, so I added an initialisation run that holds the plant until inflow and outflow match, then saves that state as the snapshot every run starts from. With that in place, the SIMC-tuned PI cut the peak level error from 6.5 cm to 0.8 cm.</p>
-<a href="projects.html#twin">Read the project</a>
-</article>
-<article class="post">
-<div class="when">2026 · Graduation Project II</div>
-<h2>A 960 °C warning hidden in the case-study data</h2>
-<p>While training a surrogate model on 363 Power-to-Methane simulation cases, some first-reactor outlet temperatures reached 925–960 °C, far above the 620 °C catalyst limit. Tracing it back showed the recycle split drives the exotherm, so the recycle loop needs tight control.</p>
-<a href="projects.html#ptm">Read the project</a>
-</article>
-<article class="post">
-<div class="when">December 2025 · Venture</div>
-<h2>Modelling SafaWater in AVEVA Process Simulation</h2>
-<p>I modelled the SafaWater concept, a UF–RO water purification train powered by solar panels, with a battery for the evening and a fuel cell as backup, in AVEVA so the power side and the water side are solved together.</p>
-<a href="projects.html#safawater">Read the project</a>
-</article>
-<article class="post">
-<div class="when">July 2025 · Process simulation</div>
-<h2>Simulating the lifecycle of Sharbot fermentation</h2>
-<p>A Simulink model of sugar to ethanol to vinegar, combining yeast and acetic-acid bacteria kinetics with pH inhibition and the switch from anaerobic to aerobic stages.</p>
-<a href="projects.html#sharbot">Read the project</a>
-</article>
-</div></main>
-<footer class="band" style="padding-block:28px"><div class="wrap"><span data-i18n="k79">© <span id="year">2026</span> Mustafa Ali Yahya Adam · Bolu, Türkiye</span><a data-i18n="k5" href="index.html#contact">Contact</a></div></footer>
+
+<main id="main">
+<header class="page-head"><div class="wrap"><h1 data-i18n="k4">Notes</h1><p class="lead" data-i18n="k137">Short write-ups of what I built and what I learned.</p><p class="lang-note" hidden></p></div></header>
+<section class="section"><div class="wrap"><article class="post" id="pi-loop"><p class="eyebrow">November 2026 · Control and digital twins</p><h2>Closing a PI loop around a dynamic AVEVA model from Python</h2><p>The hard part was not the controller. It was getting a steady starting point: the model drifted when switched to Dynamics, so I added an initialisation run that holds the plant until inflow and outflow match, then saves that state as the snapshot every run starts from. With that in place, the SIMC-tuned PI cut the peak level error from 6.5 cm to 0.8 cm.</p><a class="textlink" href="projects/digital-twin.html">Read the project <span class="arrow" aria-hidden="true"></span></a></article><article class="post" id="ptm-960"><p class="eyebrow">2026 · Graduation Project II (team project)</p><h2>A 960 °C warning hidden in the case-study data</h2><p>While training a surrogate model on 363 Power-to-Methane simulation cases, some first-reactor outlet temperatures reached 925–960 °C, far above the 620 °C catalyst limit. Tracing it back showed the recycle split drives the exotherm, so the recycle loop needs tight control.</p><a class="textlink" href="projects/power-to-methane.html">Read the project <span class="arrow" aria-hidden="true"></span></a></article><article class="post" id="safawater"><p class="eyebrow">December 2025 · Concept project (paused)</p><h2>Modelling SafaWater in AVEVA Process Simulation</h2><p>I modelled the SafaWater concept, a UF–RO water purification train powered by solar panels, with a battery for the evening and a fuel cell as backup, in AVEVA so the power side and the water side are solved together. SafaWater is a concept; it has not been deployed or funded.</p><a class="textlink" href="projects/safawater.html">Read the project <span class="arrow" aria-hidden="true"></span></a></article><article class="post" id="sharbot"><p class="eyebrow">July 2025 · Process simulation</p><h2>Simulating the lifecycle of Sharbot fermentation</h2><p>A Simulink model of sugar to ethanol to vinegar, combining yeast and acetic-acid bacteria kinetics with pH inhibition and the switch from anaerobic to aerobic stages.</p><a class="textlink" href="projects/sharbot.html">Read the project <span class="arrow" aria-hidden="true"></span></a></article></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Mustafa A. Y. Adam</b><br><span data-i18n="foot.line">Chemical Engineering · B.Sc. expected January 2027</span></div>
+<nav aria-label="Footer">
+<a href="projects.html" data-i18n="foot.projects">All projects</a>
+<a href="blog.html" data-i18n="foot.notes">Notes</a>
+<a href="work.html" data-i18n="foot.work">Work with me</a>
+<a href="https://github.com/mustafaChemEng">GitHub</a>
+<a href="https://www.linkedin.com/in/mustafa-adam-2b5624257">LinkedIn</a>
+<a href="#top" data-i18n="foot.top">Back to top</a>
+</nav>
+<div>© <span id="year">2026</span> Mustafa A. Y. Adam</div>
+</div></footer>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/site.js"></script>
 </body>

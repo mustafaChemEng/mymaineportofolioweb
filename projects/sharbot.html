@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharbot Fermentation Lifecycle Model | Mustafa A. Y. Adam</title>
+<meta name="description" content="A dynamic model of a two-stage fermentation: yeast converts sugar to ethanol, then acetic-acid bacteria convert ethanol to acetic acid, with the switch fro">
+<meta name="author" content="Mustafa A. Y. Adam">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sharbot Fermentation Lifecycle Model | Mustafa A. Y. Adam">
+<meta property="og:description" content="A dynamic model of a two-stage fermentation: yeast converts sugar to ethanol, then acetic-acid bacteria convert ethanol to acetic acid, with the switch fro">
+<meta property="og:image" content="https://mustafaeng.tech/assets/img/hero-twin.webp">
+<meta property="og:url" content="https://mustafaeng.tech/projects/sharbot.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mustafaeng.tech/projects/sharbot.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<meta name="theme-color" content="#1A3A8F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,700;0,800;1,700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="../assets/css/site.css" rel="stylesheet">
+
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+<div id="top"></div>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../"><b>Mustafa A. Y. Adam</b><span data-i18n="brand.sub">Process Engineering</span></a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="tr" aria-pressed="false" aria-label="Türkçe" lang="tr">TR</button><button type="button" data-l="ar" aria-pressed="false" aria-label="العربية" lang="ar">ع</button></div>
+<button class="menu" type="button" aria-controls="links" aria-expanded="false" data-i18n="nav.menu">Menu</button>
+<nav class="links" id="links" aria-label="Main">
+<a href="../index.html#about" data-i18n="nav.about">About</a>
+<a href="../projects.html" aria-current="page" data-i18n="nav.projects">Projects</a>
+<a href="../index.html#capabilities" data-i18n="nav.capabilities">Capabilities</a>
+<a href="../index.html#leadership" data-i18n="nav.leadership">Leadership</a>
+<a href="../index.html#education" data-i18n="nav.education">Education</a>
+<a class="btn primary" href="mailto:mustafa.a.y.adam@gmail.com?subject=CV%20request" data-i18n="nav.cv">Request CV</a>
+</nav>
+</div></header>
+
+<main id="main">
+<header class="case-head"><div class="wrap">
+<p class="crumb"><a href="../" data-i18n="crumb.home">Home</a> / <a href="../projects.html" data-i18n="crumb.projects">Projects</a></p>
+<div class="tagrow" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><span class="tag">Modelling project</span><span class="tag">May – Jul 2025</span></div>
+<h1>Sharbot Fermentation Lifecycle Model</h1><p class="sub">Dynamic model of sugar → ethanol → vinegar in MATLAB/Simulink</p>
+<div class="case-grid" style="margin-top:32px"><div><p class="lead">A dynamic model of a two-stage fermentation: yeast converts sugar to ethanol, then acetic-acid bacteria convert ethanol to acetic acid, with the switch from anaerobic to aerobic conditions.</p><p class="lang-note" hidden></p></div>
+<dl class="facts"><div><dt data-i18n="m.period">Period</dt><dd>May – July 2025</dd></div><div><dt data-i18n="m.software">Software</dt><dd>MATLAB / Simulink</dd></div></dl></div>
+</div></header>
+<section class="cs"><div class="wrap"><div class="case-grid"><div class="body"><h2 class="h2"><span class="i">01</span><span data-i18n="cs.objective">Engineering problem and objective</span></h2><p>Predict how sugar, ethanol, acetic acid, CO₂ and pH change through the whole fermentation lifecycle.</p></div><div></div></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">02</span><span data-i18n="cs.process">Process description</span></h2><div class="body"><p>Stage 1 (anaerobic): yeast growth and ethanol production with CO₂ release. Stage 2 (aerobic): acetic-acid bacteria oxidise ethanol to acetic acid; falling pH inhibits growth.</p></div><div style="margin-top:32px"><figure class="fig r-free" data-src="assets/img/sharbot-simulink.webp"><div class="frame"><a class="zoom" href="../assets/img/sharbot-simulink.webp"><img src="../assets/img/sharbot-simulink.webp" alt="Simulink block diagram of the Sharbot fermentation model" loading="lazy" decoding="async" width="1800" height="725"></a></div><figcaption><b>Fig. SH.1</b> — Simulink model: yeast and acetic-acid bacteria growth, ethanol, acetic acid, CO₂ and pH.</figcaption></figure></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">03</span><span data-i18n="cs.contrib">Contribution</span></h2><div class="attrib solo" style=grid-template-columns:1fr><div class="me"><h3 data-i18n="cs.mine">My contribution</h3><p>I built the Simulink model: Monod growth kinetics, CO₂ release, pH inhibition and the stage switch.</p></div></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">04</span><span data-i18n="cs.method">Methodology and software</span></h2><div class="body"><ul class='pts'><li>Monod kinetics for both organisms, product and pH inhibition terms, solved in Simulink.</li></ul></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">05</span><span data-i18n="cs.figures">Figures and technical evidence</span></h2><div class="figs"><div class=""><figure class="fig r-free" data-src="assets/img/sharbot-scope.webp"><div class="frame"><a class="zoom" href="../assets/img/sharbot-scope.webp"><img src="../assets/img/sharbot-scope.webp" alt="Simulink scope showing concentrations and pH over time" loading="lazy" decoding="async" width="1269" height="803"></a></div><figcaption><b>Fig. SH.2</b> — Product concentrations and pH over time.</figcaption></figure></div></div></div></section>
+<section class="cs"><div class="wrap"><h2 class="h2"><span class="i">06</span><span data-i18n="cs.refs">References and links</span></h2><ol class="refs"><li><a href="../blog.html#sharbot">Note: Simulating the lifecycle of Sharbot fermentation</a></li></ol></div></section>
+<div class="wrap"><nav class="pager" aria-label="Projects"><a class="prev" href="safawater.html"><span data-i18n="cs.prev">Previous project</span><b>SafaWater: Off-Grid Water Purification (Concept)</b></a><span></span></nav></div>
+</main>
+<footer class="foot"><div class="wrap">
+<div><b>Mustafa A. Y. Adam</b><br><span data-i18n="foot.line">Chemical Engineering · B.Sc. expected January 2027</span></div>
+<nav aria-label="Footer">
+<a href="../projects.html" data-i18n="foot.projects">All projects</a>
+<a href="../blog.html" data-i18n="foot.notes">Notes</a>
+<a href="../work.html" data-i18n="foot.work">Work with me</a>
+<a href="https://github.com/mustafaChemEng">GitHub</a>
+<a href="https://www.linkedin.com/in/mustafa-adam-2b5624257">LinkedIn</a>
+<a href="#top" data-i18n="foot.top">Back to top</a>
+</nav>
+<div>© <span id="year">2026</span> Mustafa A. Y. Adam</div>
+</div></footer>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
