@@ -18,7 +18,7 @@ LEGACY = json.load(open(os.path.join(ROOT, "content", "i18n_legacy.json"), encod
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
 SITE = "https://mustafaeng.tech/"
 EMAIL = "mustafa.a.y.adam@gmail.com"
-LINKEDIN = "https://www.linkedin.com/in/mustafa-adam-2b5624257"
+LINKEDIN = "https://www.linkedin.com/in/mustafa-a-y-adam/"
 GITHUB = "https://github.com/mustafaChemEng"
 CV_MAIL = f"mailto:{EMAIL}?subject=CV%20request"
 USED_KEYS = set()
@@ -125,7 +125,6 @@ def footer(root, scripts=("i18n.js", "site.js")):
 <nav aria-label="Footer">
 <a href="{root}projects.html" data-i18n="foot.projects">{en("foot.projects")}</a>
 <a href="{root}blog.html" data-i18n="foot.notes">{en("foot.notes")}</a>
-<a href="{root}work.html" data-i18n="foot.work">{en("foot.work")}</a>
 <a href="{GITHUB}">GitHub</a>
 <a href="{LINKEDIN}">LinkedIn</a>
 <a href="#top" data-i18n="foot.top">{en("foot.top")}</a>
@@ -356,9 +355,8 @@ def build_home():
 <div class="btns"><a class="btn primary" href="{CV_MAIL}">{tx("contact.cv")}</a></div></div>
 <ul class="clist">
 <li><a href="mailto:{EMAIL}">{EMAIL} {tx("contact.email")}</a></li>
-<li><a href="{LINKEDIN}">linkedin.com/in/mustafa-adam <span>LinkedIn</span></a></li>
+<li><a href="{LINKEDIN}">linkedin.com/in/mustafa-a-y-adam <span>LinkedIn</span></a></li>
 <li><a href="{GITHUB}">github.com/mustafaChemEng <span>GitHub</span></a></li>
-<li><a href="work.html">{tx("contact.work", "b")} <span class="arrow" aria-hidden="true"></span></a></li>
 </ul></div></div></section>""")
     out.append("</main>")
     out.append(footer(r))
@@ -562,7 +560,8 @@ def build_work():
 </div></div></section>
 <span id="about"></span><span id="education"></span><span id="experience"></span>"""
     return "\n".join([head("Work with me | Mustafa A. Y. Adam",
-                           "Freelance process simulation, collaboration and English coaching with Mustafa A. Y. Adam.", r, "work.html"),
+                           "Freelance process simulation, collaboration and English coaching with Mustafa A. Y. Adam.", r, "work.html",
+                           extra='<meta name="robots" content="noindex">'),  # unlinked: kept out of the portfolio and search
                       '<div id="top"></div>', nav(r), '<main id="main">', body, "</main>", footer(r)])
 
 
