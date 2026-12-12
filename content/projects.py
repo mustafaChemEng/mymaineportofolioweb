@@ -146,6 +146,8 @@ dict(
 ),
 # =====================================================================================
 dict(
+  # TO CONFIRM: "Prilling Tower / Granulator U-101" is taken from the team PFD (Fig. GU.1);
+  # check it against the original design documentation before merging.
   slug="green-urea", anchor="urea", code="GU",
   kind="team", period="Design III",
   card_title="Green Urea Plant Design", card_key="urea",
@@ -165,21 +167,21 @@ dict(
            "<li><b>High-pressure synthesis loop:</b> reactor and stripper, with recycle of unconverted carbamate.</li>"
            "<li><b>Low-pressure decomposition</b> of the remaining carbamate.</li>"
            "<li><b>Vacuum evaporation</b> to concentrate the urea solution.</li>"
-           "<li><b>Finishing</b> to solid urea product.</li></ol>"),
+           "<li><b>Finishing</b> to solid urea product in the prilling tower / granulator (U-101).</li></ol>"),
   mine=("<p>I was responsible for developing the <b>complete process simulation in AVEVA Process Simulation</b>, covering CO₂ compression, NH₃ pumping, the synthesis loop, vacuum evaporation and finishing.</p>"
-        "<p>I also carried out <b>equipment design calculations</b>, including a cooler and other equipment in the process, and worked on the vacuum system and the tower in the finishing section.</p>"),
+        "<p>I also carried out <b>equipment design calculations</b>, including a cooler and other equipment in the process, and worked on the vacuum system and the finishing-section tower: the prilling tower / granulator U-101.</p>"),
   team=("<p>A teammate independently developed the corresponding process model in <b>Aspen Plus</b>; I did not build that model. "
         "We worked together on the overall project, each responsible for our own simulation platform. Other team members contributed the report and the Excel-based calculations.</p>"),
   method=("<ul class='pts'><li><b>Simulation (my work):</b> full steady-state flowsheet in AVEVA Process Simulation.</li>"
           "<li><b>Cross-check:</b> an independently built Aspen Plus model of the same plant (teammate).</li>"
-          "<li><b>Equipment design (my work):</b> hand calculations for a cooler and other equipment, the vacuum system and the finishing-section tower.</li></ul>"),
+          "<li><b>Equipment design (my work):</b> hand calculations for a cooler and other equipment, the vacuum system and the prilling tower / granulator U-101.</li></ul>"),
   results=[
     ("Plant capacity (design basis)", "1,000 t/d urea", "reported", "Project design basis"),
   ],
   findings=("<p class='note'>Simulation results and equipment sizes will be added here after they are checked against the final design report.</p>"),
   figures=[
     dict(n="GU.1", src="assets/img/projects/green-urea/pfd.webp", ratio="free", wide=True, label="PFD",
-         caption="Process flow diagram of the green urea plant (Design III team document): CO₂ compressor train K-101, NH₃ pump P-101, synthesis reactor R-101, high-pressure stripper C-101, low-pressure decomposer V-101, vacuum flash separator V-102 and finishing unit U-101.",
+         caption="Process flow diagram of the green urea plant (Design III team document): CO₂ compressor train K-101, NH₃ pump P-101, synthesis reactor R-101, high-pressure stripper C-101, low-pressure decomposer V-101, vacuum flash separator V-102 and prilling tower / granulator U-101.",
          alt="Process flow diagram of the green urea synthesis plant"),
     dict(n="GU.2", src="assets/img/projects/green-urea/aveva-flowsheet.webp", ratio="16x9", wide=True, label="AVEVA process flowsheet",
          caption="Complete AVEVA Process Simulation flowsheet of the plant.", source="AVEVA PS"),
@@ -228,7 +230,9 @@ dict(
   ],
   findings=("<p class='note'>The purity basis and supporting evidence are being confirmed against the final simulation files before any further figures are published.</p>"),
   figures=[
-    dict(n="BS.1", src="assets/img/syngas-aveva.webp", ratio="free", wide=True, label="AVEVA flowsheet",
+    # BS.1 is INTERIM: the screenshot shows solver warning icons and an unclear "H2.z[N2] 0.994211" label.
+    # It is marked "to be replaced" on the page and kept off the homepage card. Replace the file, then delete interim=True.
+    dict(n="BS.1", src="assets/img/syngas-aveva.webp", ratio="free", wide=True, label="AVEVA flowsheet", interim=True,
          caption="Downstream gas processing and hydrogen purification section in AVEVA Process Simulation: syngas cooler, knock-out drum, absorber and PSA unit.",
          alt="AVEVA flowsheet of syngas cooling, knock-out drum, absorber and PSA for hydrogen recovery"),
     dict(n="BS.2", src="assets/img/projects/bio-smr/overall-flowsheet.webp", ratio="16x9", wide=True, label="Overall process flowsheet",

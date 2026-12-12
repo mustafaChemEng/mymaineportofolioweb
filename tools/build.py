@@ -170,7 +170,13 @@ def figure(f, root, extra_cls="", lightbox=True):
                  f'<span class="ph-tb" aria-hidden="true"><span>{label}</span><span>{esc(f.get("source", ""))}</span></span></div>')
     pending = "" if exists(src) else ' data-planned="true"'
     numtxt = f"<b>Fig. {n}</b> — " if n else ""
-    return (f'<figure class="{cls}"{pending} data-src="{src}"><div class="frame">{inner}</div>'
+    badge = ""
+    if f.get("interim") and exists(src):
+        # interim evidence: shown, but marked as not final until the file is replaced
+        pending = ' data-interim="true"'
+        badge = '<span class="interim-badge">Interim screenshot · to be replaced</span>'
+        cap = cap + ' <span class="interim-note">Interim image: it will be replaced with a clean export and is not final technical evidence.</span>'
+    return (f'<figure class="{cls}"{pending} data-src="{src}"><div class="frame">{badge}{inner}</div>'
             f'<figcaption>{numtxt}{cap}</figcaption></figure>')
 
 
@@ -178,8 +184,9 @@ def card_figure(p, root):
     """Card image: p['card_fig'] if given, else the first existing figure, else the first planned slot.
     Wide flowsheets are shown as a chosen working region (object-position) - the full figure is on the case page."""
     figs = [f for f in p["figures"] if f.get("kind") != "video"]
-    real = [f for f in figs if exists(f["src"])]
-    f = dict(real[0] if real else figs[0])
+    real = [f for f in figs if exists(f["src"]) and not f.get("interim")]  # interim images stay off the cards
+    planned = [f for f in figs if not exists(f["src"])]
+    f = dict(real[0] if real else (planned or figs)[0])
     if p.get("card_fig"):
         f.update(p["card_fig"])
     f["ratio"] = "16x10"
@@ -649,6 +656,10 @@ def main():
         planned = [(p["slug"], f["n"], f["src"]) for p in PROJECTS for f in p["figures"] if not exists(f["src"])]
         print(f"planned figure slots ({len(planned)}):")
         for s, n, src in planned:
+            print(f"  {s:18} Fig. {n:6} -> {src}")
+        interim = [(p["slug"], f["n"], f["src"]) for p in PROJECTS for f in p["figures"] if f.get("interim") and exists(f["src"])]
+        print(f"interim figures shown as 'to be replaced' ({len(interim)}):")
+        for s, n, src in interim:
             print(f"  {s:18} Fig. {n:6} -> {src}")
         held = [(p["slug"], x[0], x[1]) for p in PROJECTS for x in p["results"] if x[2] == "hold"]
         print(f"figures held back until reconciled ({len(held)}):")
