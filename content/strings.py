@@ -22,6 +22,8 @@ S = {
 "nav.skip": ("Skip to content", "İçeriğe geç", "انتقل إلى المحتوى"),
 "brand.sub": ("Process Engineering", "Proses Mühendisliği", "هندسة العمليات"),
 "lang.group": ("Language", "Dil", "اللغة"),
+"lb.title": ("Enlarged figure", "Büyütülmüş şekil", "شكل مكبَّر"),
+"lb.close": ("Close", "Kapat", "إغلاق"),
 
 # ---- hero --------------------------------------------------------------------
 "hero.status": ('Chemical Engineering<span class="sep"> · </span><span class="l2">B.Sc. expected January 2027</span>',

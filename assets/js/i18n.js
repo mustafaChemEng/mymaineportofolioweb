@@ -137,6 +137,8 @@
 "k28": "هذه نسخة مبسّطة بلغة JavaScript للزوار. تستخدم ضبط PI نفسه المستخدم في نموذج AVEVA (Kc 16.6، τI 264 ث، خطوة 2 ث)، لكنها ليست نموذج AVEVA وأرقامها توضيحية.",
 "k4": "ملاحظات",
 "lang.group": "اللغة",
+"lb.close": "إغلاق",
+"lb.title": "شكل مكبَّر",
 "m.advisor": "المشرف",
 "m.period": "الفترة",
 "m.role": "دوري",
@@ -333,6 +335,8 @@
 "k28": "Bu, ziyaretçiler için basitleştirilmiş bir JavaScript kopyasıdır. AVEVA modeliyle aynı PI ayarlarını kullanır (Kc 16,6, τI 264 s, 2 s adım), ancak AVEVA modelinin kendisi değildir ve sayıları açıklama amaçlıdır.",
 "k4": "Notlar",
 "lang.group": "Dil",
+"lb.close": "Kapat",
+"lb.title": "Büyütülmüş şekil",
 "m.advisor": "Danışman",
 "m.period": "Dönem",
 "m.role": "Rolüm",
@@ -403,11 +407,24 @@
   try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
   if (lang !== 'en' && !D[lang]) lang = 'en';
   window.i18n = { t: function (k) { return (lang !== 'en' && D[lang][k]) || EN[k] || k; }, lang: function () { return lang; } };
+  // Uppercase labels whose text stays English (no translation inside) are marked lang="en",
+  // so Turkish casing rules do not turn "Digital" into "DİGİTAL".
+  var caps = Array.prototype.slice.call(document.querySelectorAll('body *')).filter(function (n) {
+    return getComputedStyle(n).textTransform === 'uppercase' && !n.closest('[data-i18n]') && !n.querySelector('[data-i18n]');
+  });
+  // Text blocks that stay English (case-study bodies, notes) read left-to-right inside the Arabic layout,
+  // so their punctuation and word order stay correct.
+  var ltr = Array.prototype.slice.call(document.querySelectorAll('#main :is(h1,h2,h3,h4,p,li,dt,dd,th,td,figcaption,blockquote,a)')).filter(function (n) {
+    var t = n.textContent;
+    return /[A-Za-z]/.test(t) && !/[؀-ۿ]/.test(t) && !n.closest('[data-i18n]') && !n.querySelector('[data-i18n]');
+  });
   function apply(l) {
     lang = l;
     try { localStorage.setItem('lang', l); } catch (e) {}
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    caps.forEach(function (n) { if (l === 'en') n.removeAttribute('lang'); else n.setAttribute('lang', 'en'); });
+    ltr.forEach(function (n) { if (l === 'ar') n.setAttribute('dir', 'ltr'); else n.removeAttribute('dir'); });
     nodes.forEach(function (n) {
       var v = l === 'en' ? n.dataset.en : D[l][n.dataset.i18n];
       n.innerHTML = v ? v : n.dataset.en;

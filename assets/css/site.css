@@ -22,7 +22,7 @@
   --section:clamp(64px, 40px + 4.5vw, 112px);
 
   /* type: Barlow everywhere; JetBrains Mono only for genuine code/console values */
-  --sans:"Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans:"Barlow", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --fs-name:clamp(46px, 31.2px + 3.944vw, 88px);
   --fs-band:clamp(34px, 26.25px + 2.066vw, 56px);
@@ -43,7 +43,7 @@
 html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
 body{margin:0;background:var(--white);color:var(--ink);font:400 var(--fs-body)/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-:lang(ar) body, body:lang(ar){font-family:"IBM Plex Sans Arabic", var(--sans)}
+:lang(ar) body, body:lang(ar){font-family:var(--sans)} /* Barlow for Latin, IBM Plex Sans Arabic for Arabic letters */
 img,video,svg{display:block;max-width:100%}
 a{color:var(--royal);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--navy)}
@@ -76,7 +76,7 @@ ul{margin:0;padding:0}
 .btn.on-navy{border-color:#fff;color:#fff}
 .btn.on-navy:hover{background:rgba(255,255,255,.12)}
 .arrow::after{content:"→";display:inline-block}
-[dir=rtl] .arrow::after{content:"←"}
+.arrow:dir(rtl)::after{content:"←"}
 .textlink{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
 
 /* ---------- navigation ---------- */
@@ -388,6 +388,8 @@ ul.pts li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;wi
 .lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(15,23,42,.88);padding:24px;cursor:zoom-out}
 .lb.on{display:grid}
 .lb img{max-width:100%;max-height:100%;background:#fff}
+.lb-x{position:absolute;top:16px;inset-inline-end:16px;min-height:44px;padding:0 16px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.8);font:500 15px/1 var(--sans);cursor:pointer}
+.lb-x:hover{background:rgba(255,255,255,.12)}
 
 /* print: the site prints cleanly as a document */
 @media print{

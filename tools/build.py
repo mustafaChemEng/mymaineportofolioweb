@@ -108,7 +108,7 @@ def nav(root, current=""):
         links.append(f'<a href="{href}"{cur} data-i18n="{key}">{en(key)}</a>')
     return f"""<header class="nav"><div class="wrap">
 <a class="brand" href="{root or './'}"><b>Mustafa A. Y. Adam</b>{tx("brand.sub")}</a>
-<div class="lang" role="group" aria-label="{en('lang.group')}"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="tr" aria-pressed="false" aria-label="Türkçe" lang="tr">TR</button><button type="button" data-l="ar" aria-pressed="false" aria-label="العربية" lang="ar">ع</button></div>
+<div class="lang" role="group" aria-label="{en('lang.group')}"><button type="button" data-l="en" aria-pressed="true" aria-label="EN, English">EN</button><button type="button" data-l="tr" aria-pressed="false" aria-label="TR, Türkçe" lang="tr">TR</button><button type="button" data-l="ar" aria-pressed="false" aria-label="ع, العربية" lang="ar">ع</button></div>
 <button class="menu" type="button" aria-controls="links" aria-expanded="false" data-i18n="nav.menu">{en("nav.menu")}</button>
 <nav class="links" id="links" aria-label="Main">
 {chr(10).join(links)}
@@ -131,6 +131,7 @@ def footer(root, scripts=("i18n.js", "site.js")):
 </nav>
 <div>© <span id="year">2026</span> Mustafa A. Y. Adam</div>
 </div></footer>
+<div class="lb" role="dialog" aria-modal="true" aria-labelledby="lb-t">{tx("lb.title", "span", "vh", 'id="lb-t"')}<button class="lb-x" type="button">{tx("lb.close")}</button></div>
 {js}
 </body>
 </html>
@@ -247,6 +248,8 @@ def build_home():
                         "the AVEVA Process Simulation tank model, and the Python console with run KPIs.")
     fig_html = figure(hero_fig, r).replace(f"<figcaption>{en('hero.cap')}</figcaption>",
                                             f'<figcaption data-i18n="hero.cap">{en("hero.cap")}</figcaption>')
+    # the hero image is the largest thing on the first screen: load it at once, not lazily
+    fig_html = fig_html.replace('loading="lazy" decoding="async"', 'fetchpriority="high" decoding="async"', 1)
     out.append(f"""<section class="hero"><div class="wrap">
 <div class="hero-grid">
 <div>
@@ -526,7 +529,7 @@ h1{font:italic 700 clamp(34px,5vw,56px)/1.07 Barlow,sans-serif;margin:0}p{max-wi
 .e{font:500 13px/1.4 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);margin:0 0 12px}
 main{padding:48px 24px}a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1.5px solid #1A3A8F;color:#1A3A8F;text-decoration:none;font-weight:500;margin:8px 8px 0 0}
 a.p{background:#1A3A8F;color:#fff}</style></head>
-<body><div class="band"><div class="w"><p class="e">Error 404</p><h1>This page is not on the flowsheet.</h1></div></div>
+<body><header class="band"><div class="w"><p class="e">Error 404</p><h1>This page is not on the flowsheet.</h1></div></header>
 <main><div class="w"><p>The link may be old: the portfolio was rebuilt in December 2026.</p>
 <a class="p" id="home" href="/">Back to the home page</a><a id="proj" href="/projects.html">See the projects</a></div></main>
 <script>/* works on the custom domain and on a github.io project path */
@@ -559,11 +562,24 @@ def build_i18n():
   try {{ lang = localStorage.getItem('lang') || 'en'; }} catch (e) {{}}
   if (lang !== 'en' && !D[lang]) lang = 'en';
   window.i18n = {{ t: function (k) {{ return (lang !== 'en' && D[lang][k]) || EN[k] || k; }}, lang: function () {{ return lang; }} }};
+  // Uppercase labels whose text stays English (no translation inside) are marked lang="en",
+  // so Turkish casing rules do not turn "Digital" into "DİGİTAL".
+  var caps = Array.prototype.slice.call(document.querySelectorAll('body *')).filter(function (n) {{
+    return getComputedStyle(n).textTransform === 'uppercase' && !n.closest('[data-i18n]') && !n.querySelector('[data-i18n]');
+  }});
+  // Text blocks that stay English (case-study bodies, notes) read left-to-right inside the Arabic layout,
+  // so their punctuation and word order stay correct.
+  var ltr = Array.prototype.slice.call(document.querySelectorAll('#main :is(h1,h2,h3,h4,p,li,dt,dd,th,td,figcaption,blockquote,a)')).filter(function (n) {{
+    var t = n.textContent;
+    return /[A-Za-z]/.test(t) && !/[\u0600-\u06FF]/.test(t) && !n.closest('[data-i18n]') && !n.querySelector('[data-i18n]');
+  }});
   function apply(l) {{
     lang = l;
     try {{ localStorage.setItem('lang', l); }} catch (e) {{}}
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    caps.forEach(function (n) {{ if (l === 'en') n.removeAttribute('lang'); else n.setAttribute('lang', 'en'); }});
+    ltr.forEach(function (n) {{ if (l === 'ar') n.setAttribute('dir', 'ltr'); else n.removeAttribute('dir'); }});
     nodes.forEach(function (n) {{
       var v = l === 'en' ? n.dataset.en : D[l][n.dataset.i18n];
       n.innerHTML = v ? v : n.dataset.en;
