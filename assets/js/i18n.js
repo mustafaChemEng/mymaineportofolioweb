@@ -414,9 +414,9 @@
   });
   // Text blocks that stay English (case-study bodies, notes) read left-to-right inside the Arabic layout,
   // so their punctuation and word order stay correct.
-  var ltr = Array.prototype.slice.call(document.querySelectorAll('#main :is(h1,h2,h3,h4,p,li,dt,dd,th,td,figcaption,blockquote,a)')).filter(function (n) {
+  var ltr = Array.prototype.slice.call(document.querySelectorAll('#main :is(h1,h2,h3,h4,p,li,dt,dd,th,td,figcaption,blockquote,a,span,b,strong)')).filter(function (n) {
     var t = n.textContent;
-    return /[A-Za-z]/.test(t) && !/[؀-ۿ]/.test(t) && !n.closest('[data-i18n]') && !n.querySelector('[data-i18n]');
+    return /[A-Za-z0-9]/.test(t) && !/[؀-ۿ]/.test(t) && !n.closest('[data-i18n]') && !n.querySelector('[data-i18n]');
   });
   function apply(l) {
     lang = l;
