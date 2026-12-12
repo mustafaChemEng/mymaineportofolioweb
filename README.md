@@ -16,11 +16,11 @@ Do not edit the generated HTML by hand. Edit the content and rebuild:
 |---|---|
 | `content/strings.py` | Interface text, keyed, as (English, Turkish, Arabic) |
 | `content/projects.py` | Case studies: contribution, methods, results (with status), figures, references |
-| `content/i18n_legacy.json` | Older TR/AR text still used by `work.html` and `blog.html` |
+| `content/i18n_legacy.json` | Older TR/AR text still used by `blog.html` |
 | `tools/build.py` | Page templates |
 | `assets/css/site.css` | All styling (design tokens at the top) |
 
-Generated: `index.html`, `projects.html`, `projects/*.html`, `blog.html`, `work.html`, `404.html`, `assets/js/i18n.js`.
+Generated: `index.html`, `projects.html`, `projects/*.html`, `blog.html`, `404.html`, `assets/js/i18n.js`.
 
 ## Adding a figure
 

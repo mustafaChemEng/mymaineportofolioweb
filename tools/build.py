@@ -4,7 +4,7 @@
     python3 tools/build.py          # writes the HTML pages and assets/js/i18n.js
     python3 tools/build.py --check  # also reports missing translations and figure slots
 
-Pages written: index.html, projects.html, projects/<slug>.html, blog.html, work.html, 404.html.
+Pages written: index.html, projects.html, projects/<slug>.html, blog.html, 404.html.
 Do not edit those HTML files by hand: edit content/*.py (or this file) and rebuild.
 """
 import json, os, sys, html, re
@@ -22,7 +22,7 @@ LINKEDIN = "https://www.linkedin.com/in/mustafa-a-y-adam/"
 GITHUB = "https://github.com/mustafaChemEng"
 CV_MAIL = f"mailto:{EMAIL}?subject=CV%20request"
 USED_KEYS = set()
-LEGACY_EN = {}   # legacy key -> English text used on work/notes pages
+LEGACY_EN = {}   # legacy key -> English text used on the notes page
 
 
 # ---------------------------------------------------------------- helpers
@@ -39,7 +39,7 @@ def tx(key, tag="span", cls=None, attrs=""):
 
 
 def lx(key, text, tag="span", cls=None, attrs=""):
-    """Element using a legacy translation key (work and notes pages)."""
+    """Element using a legacy translation key (notes page)."""
     LEGACY_EN[key] = text
     c = f' class="{cls}"' if cls else ""
     a = f" {attrs}" if attrs else ""
@@ -514,57 +514,6 @@ def build_notes():
         f'<section class="section"><div class="wrap">{arts}</div></section>', "</main>", footer(r)])
 
 
-# ---------------------------------------------------------------- work with me
-def build_work():
-    r = ""
-    L = lx
-    svc = lambda h, hk, p, pk, lis: (f'<div class="service">{L(hk, h, "h3")}{L(pk, p, "p")}'
-                                     f'<ul class="pts">{"".join(L(k, t, "li") for k, t in lis)}</ul></div>')
-    body = f"""<header class="page-head"><div class="wrap">{L("k3", "Work with me", "h1")}
-{L("k81", "Simulation projects, collaboration and English coaching. Online, from Türkiye, in English.", "p", "lead")}
-<div class="btns"><a class="btn primary" href="#simulation">{L("k82", "Simulation work")}</a><a class="btn" href="#collaborate">{L("k83", "Collaboration")}</a><a class="btn" href="#coaching">{L("k84", "English coaching")}</a></div>
-</div></header>
-<section class="section" id="simulation"><div class="wrap">
-{L("k85", "Process simulation, freelance", "h2", "h2")}<div style="height:12px"></div>{L("k86", "For engineers, start-ups, researchers and student teams who need a model that is right and explained.", "p", "lead")}
-<div class="services" style="margin-top:40px">
-{svc("Steady-state and dynamic models", "k87", "Mass and energy balances, equipment sizing and dynamic models in Python, or flowsheets built in your own licensed simulator, such as AVEVA Process Simulation or Aspen HYSYS.", "k88", [("k89", "Model built, converged and documented"), ("k90", "Hand checks of the key balances"), ("k91", "Model file plus a short report")])}
-{svc("Control loops and tuning", "k92", "PID loop design on a dynamic model, in Python or in your simulator: plant gains from first principles, SIMC tuning, and tests against upsets and set point changes.", "k93", [("k94", "Tuning values with the working shown"), ("k95", "Before and after trends"), ("k96", "Performance figures such as IAE")])}
-{svc("Python automation and data", "k97", "Python for engineering calculations and for driving your licensed simulator: case studies, logging to a database, live dashboards and machine-learning surrogate models.", "k98", [("k99", "Runs your cases while you sleep"), ("k100", "Clean data and plots"), ("k101", "Code you can keep and rerun")])}
-{svc("Heat integration", "k102", "Pinch analysis and heat exchanger network design to find where waste heat can replace utilities.", "k103", [("k104", "Composite curves and targets"), ("k105", "Exchanger network proposal")])}
-</div>
-<p class="note" style="margin-top:40px">{L("k141", "<b>About software licences:</b> my own AVEVA Process Simulation licence is for learning and non-commercial work only, so I never use it for paid projects. Paid work runs in Python and open tools, or in software licensed by you.")}</p>
-{L("k106", "How a project runs", "h3", "h3", 'style="margin-top:48px"')}
-<ol class="steps">
-<li><div>{L("k107", "You send the brief", "b")} — {L("k108", "What the process is, what you need to know and by when. A sketch or a PFD is enough to start.")}</div></li>
-<li><div>{L("k109", "I scope it", "b")} — {L("k110", "I reply with what I will build, what I need from you, the timeline and a price.")}</div></li>
-<li><div>{L("k111", "I build and check", "b")} — {L("k112", "You see progress as it goes, and every key number is checked by hand before you get it.")}</div></li>
-<li><div>{L("k113", "You get the results", "b")} — {L("k114", "The model or code, the plots and a short report you can use or present.")}</div></li>
-</ol>
-<div class="btns"><a class="btn primary" href="mailto:{EMAIL}?subject=Simulation%20project">{L("k115", "Send a simulation brief")}</a></div>
-</div></section>
-<section class="section" id="collaborate"><div class="wrap">
-{L("k83", "Collaboration", "h2", "h2")}<div style="height:12px"></div>{L("k116", "I like building things with other people.", "p", "lead")}
-<div class="services" style="margin-top:40px">
-<div class="service">{L("k117", "Research", "h3")}{L("k118", "Dynamic modelling, adsorption, Power-to-X, biogas and hydrogen, digital twins. Open to joint work with researchers and labs.", "p")}</div>
-<div class="service">{L("k119", "Student teams and chapters", "h3")}{L("k120", "Workshops, bootcamps and hackathons on AVEVA and Python, like the ones I organised with the AIChE BAİBÜ chapter.", "p")}</div>
-<div class="service">{L("k121", "Internships", "h3")}{L("k122", "Remote or on site in process simulation, control and digitalisation. Graduating early 2027.", "p")}</div>
-</div>
-<div class="btns"><a class="btn" href="mailto:{EMAIL}?subject=Collaboration">{L("k123", "Propose a collaboration")}</a></div>
-</div></section>
-<section class="section" id="coaching"><div class="wrap"><div class="contact">
-<div>{L("k124", "English coaching, one to one", "h2", "h2")}</div>
-<div>{L("k125", "Online sessions built around what you need English for: study, work or daily life. I took my whole engineering degree in English, lead an English-speaking student chapter and work in English every day.", "p", "lead")}
-<ul class="pts">{L("k126", "Teacher Training Certificate (TTC), Sudan, 2022", "li")}{L("k127", "English proficiency certificate, BAİBÜ", "li")}</ul>
-{L("k128", "Write with your level, your goal and the times that suit you, and we will plan your first session.", "p")}
-<div class="btns"><a class="btn primary" href="mailto:{EMAIL}?subject=English%20coaching">{L("k129", "Book a session")}</a></div></div>
-</div></div></section>
-<span id="about"></span><span id="education"></span><span id="experience"></span>"""
-    return "\n".join([head("Work with me | Mustafa A. Y. Adam",
-                           "Freelance process simulation, collaboration and English coaching with Mustafa A. Y. Adam.", r, "work.html",
-                           extra='<meta name="robots" content="noindex">'),  # unlinked: kept out of the portfolio and search
-                      '<div id="top"></div>', nav(r), '<main id="main">', body, "</main>", footer(r)])
-
-
 # ---------------------------------------------------------------- 404
 def build_404():
     return """<!DOCTYPE html>
@@ -644,10 +593,9 @@ def main():
     for i, p in enumerate(PROJECTS):
         write(f"projects/{p['slug']}.html", build_case(p, i))
     write("blog.html", build_notes())
-    write("work.html", build_work())
     write("404.html", build_404())
     write("assets/js/i18n.js", build_i18n())
-    print(f"built {4 + len(PROJECTS) + 1} pages, {len(USED_KEYS)} interface keys, {len(LEGACY_EN)} legacy keys")
+    print(f"built {3 + len(PROJECTS) + 1} pages, {len(USED_KEYS)} interface keys, {len(LEGACY_EN)} legacy keys")
     if "--check" in sys.argv:
         missing = [k for k in USED_KEYS if not (S[k][1] and S[k][2])]
         missing += [k for k in LEGACY_EN if not (LEGACY["tr"].get(k) and LEGACY["ar"].get(k))]

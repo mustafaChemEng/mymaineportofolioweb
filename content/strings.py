@@ -251,11 +251,9 @@ S = {
               "أتخرج في يناير 2027. منفتح على وظائف هندسة العمليات للخريجين الجدد، والتدريب العملي، والتعاون البحثي."),
 "contact.email": ("Email", "E-posta", "البريد الإلكتروني"),
 "contact.cv": ("Request CV", "Özgeçmiş iste", "اطلب السيرة الذاتية"),
-"contact.work": ("Simulation work, collaboration and coaching", "Simülasyon işleri, iş birliği ve koçluk", "أعمال المحاكاة والتعاون والتدريب"),
 "foot.line": ("Chemical Engineering · B.Sc. expected January 2027", "Kimya Mühendisliği · Lisans, beklenen Ocak 2027", "الهندسة الكيميائية · بكالوريوس، متوقع يناير 2027"),
 "foot.projects": ("All projects", "Tüm projeler", "جميع المشاريع"),
 "foot.notes": ("Notes", "Notlar", "ملاحظات"),
-"foot.work": ("Work with me", "Birlikte çalışalım", "اعمل معي"),
 "foot.top": ("Back to top", "Başa dön", "العودة إلى الأعلى"),
 
 # ---- case-study chrome ------------------------------------------------------------
