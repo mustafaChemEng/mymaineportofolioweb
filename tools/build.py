@@ -372,13 +372,11 @@ def results_table(p):
     if not rows:
         return ""
     trs = "".join(
-        f'<tr><td>{item}<span class="src">{src}</span></td><td class="v">{val}</td>'
-        f'<td><span class="st {st}" data-i18n="st.{st}">{en("st." + st)}</span></td></tr>'
-        for item, val, st, src in rows)
+        f'<tr><td>{item}<span class="src">{src}</span></td><td class="v">{val}</td></tr>'
+        for item, val, _st, src in rows)
     return (f'<table class="results"><thead><tr><th data-i18n="cs.th.item">{en("cs.th.item")}</th>'
-            f'<th data-i18n="cs.th.value">{en("cs.th.value")}</th><th data-i18n="cs.th.status">{en("cs.th.status")}</th></tr></thead>'
-            f'<tbody>{trs}</tbody></table>'
-            f'<p class="note" style="margin-top:16px" data-i18n="cs.status.note">{en("cs.status.note")}</p>')
+            f'<th data-i18n="cs.th.value">{en("cs.th.value")}</th></tr></thead>'
+            f'<tbody>{trs}</tbody></table>')
 
 
 def sim_block():

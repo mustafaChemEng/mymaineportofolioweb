@@ -59,7 +59,7 @@ dict(
   ],
   findings=("<p>The difficult part was not the controller. The model drifted when it was switched to Dynamics, so every run now starts from a saved, balanced snapshot. "
             "With that in place, the SIMC-tuned controller held the level through the disturbance and then followed the set-point step.</p>"
-            "<p class='note'>An honest label: this is a demonstrator. The plant is the simulation itself; the same loop is built to take real sensor data next.</p>"),
+            "<p class='note'>This is a demonstrator: the plant is the simulation itself, and the same loop is built to take real sensor data next.</p>"),
   figures=[
     dict(n="DT.1", kind="video", src="assets/media/digital_twin_screen.mp4", poster="assets/img/twin-poster.webp", ratio="16x9", wide=True,
          label="Recorded run", caption="Recorded closed-loop run (time-lapsed): live dashboard (left), AVEVA Process Simulation model (top right), Python loop (bottom right).",
@@ -117,17 +117,16 @@ dict(
   results=[
     ("Heat exchangers in the integrated network", "14 (E1–E14)", "checked", "AVEVA heat-exchanger network flowsheet"),
     ("Methanation reactors", "4 adiabatic stages", "checked", "Fig. PM.1"),
-    ("Design capacity", "10,000 Nm³/h", "reported", "Design basis; the stream basis is being confirmed"),
+    ("Design capacity", "10,000 Nm³/h", "reported", "Design basis: planned product flow rate"),
     ("Compressor power after optimising intercooling (25 bar, 80 °C)", "12.11 → 11.71 MW (≈ 400 kW, ≈ 3 %)", "reported", "Surrogate-model case study"),
-    ("Methane purity of the product", "98.47 %", "reported", "Simulation output; basis being confirmed"),
+    ("Methane purity of the product", "98.5–98.8 mol % CH₄", "reported", "AVEVA case study, grid 1"),
     ("Reactor 1 outlet in some case-study runs", "925–960 °C vs 620 °C catalyst limit", "reported", "Case-study data used to train the surrogate"),
     # Held back until reconciled (not rendered):
     ("Total heat recovery", "67.28 MW", "hold", "Conflicts with TotalDuty 67.97 MW on the network flowsheet and a water-side check of about 76.7 MW"),
     ("Hot utility requirement", "zero", "hold", "Conflicts with a 67.28 MW heater duty in the earlier network"),
   ],
   findings=("<p>The case-study data used to train the surrogate model showed first-reactor outlet temperatures of 925–960 °C in some runs, far above a 620 °C catalyst limit. "
-            "Tracing it back showed that the recycle split drives the exotherm, so the recycle loop needs tight control. Lowering the intercooling temperature reduced compressor power by about 3 % at the reported product purity.</p>"
-            "<p class='note'>Heat-recovery and utility figures from the team report are being reconciled against the final simulation files and will be published here once they agree.</p>"),
+            "Tracing it back showed that the recycle split drives the exotherm, so the recycle loop needs tight control. Lowering the intercooling temperature reduced compressor power by about 3 % at the reported product purity.</p>"),
   figures=[
     dict(n="PM.1", src="assets/img/ptm-flowsheet.webp", ratio="free", wide=True, label="AVEVA flowsheet",
          caption="Integrated plant flowsheet in AVEVA Process Simulation: electrolyser, compression train, four methanation reactors and utility headers.",
