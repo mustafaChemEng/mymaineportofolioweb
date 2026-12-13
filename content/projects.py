@@ -37,7 +37,7 @@ dict(
   process=("<p>A single tank with a feed stream and an outlet valve <b>V2</b>. The level controller <b>LIC</b> measures the tank level and moves V2. "
            "The test sequence is the same in every run:</p>"
            "<ol class='steps'><li>Start from a saved steady state (inflow equals outflow, level 50 % of 2 m).</li>"
-           "<li>At t = 120 s the feed pressure rises by 50 kPa, so the inflow rises from 0.976 to 1.097 kg/s (+12 %).</li>"
+           "<li>At t = 120 s the feed pressure rises by 50 kPa, so the inflow rises from 3,514 to 3,949 kg/h (+12 %).</li>"
            "<li>At t = 600 s the level set point steps from 0.50 to 0.60.</li>"
            "<li>Compare a run with V2 fixed (no control) against a run with the PI controller on.</li></ol>"),
   mine=("<p>This is an individual project. I built the dynamic AVEVA model, derived the plant gains, designed and tuned the controller, "
@@ -49,7 +49,7 @@ dict(
           "<li><b>Control:</b> velocity-form PI controller with proportional action on the measurement, tuned with SIMC rules from first-principles plant gains (Kc 16.6, τI 264 s).</li>"
           "<li><b>Data:</b> every step written to SQLite; a live matplotlib dashboard and a Streamlit browser dashboard read from it.</li></ul>"),
   results=[
-    ("Inflow disturbance (feed pressure +50 kPa at t = 120 s)", "0.976 → 1.097 kg/s (+12 %)", "checked", "Fig. DT.2 inflow trace; dashboard readout in Fig. DT.1"),
+    ("Inflow disturbance (feed pressure +50 kPa at t = 120 s)", "3,514 → 3,949 kg/h (+12 %)", "checked", "Fig. DT.2 inflow trace (plotted as 0.976 → 1.097 kg/s); dashboard readout in Fig. DT.1"),
     ("Peak level error, no control (before the set-point step)", "6.5 cm", "checked", "Fig. DT.2: level rises from 0.50 to about 0.53 of 2 m by t = 600 s"),
     ("Peak level error, PI controller on", "0.8 cm (0.76 cm logged)", "checked", "Run KPIs “max_dev_cm 0.76” at the end of Fig. DT.1"),
     ("Reduction in peak level error", "≈ 88 %", "checked", "(6.5 − 0.8) / 6.5 = 0.877"),
@@ -118,7 +118,7 @@ dict(
     ("Heat exchangers in the integrated network", "14 (E1–E14)", "checked", "AVEVA heat-exchanger network flowsheet"),
     ("Methanation reactors", "4 adiabatic stages", "checked", "Fig. PM.1"),
     ("Design capacity", "10,000 Nm³/h", "reported", "Design basis: planned product flow rate"),
-    ("Compressor power after optimising intercooling (25 bar, 80 °C)", "12.11 → 11.71 MW (≈ 400 kW, ≈ 3 %)", "reported", "Surrogate-model case study"),
+    ("Compressor power after optimising intercooling (2,500 kPa, 80 °C)", "12.11 → 11.71 MW (≈ 400 kW, ≈ 3 %)", "reported", "Surrogate-model case study"),
     ("Methane purity of the product", "98.5–98.8 mol % CH₄", "reported", "AVEVA case study, grid 1"),
     ("Reactor 1 outlet in some case-study runs", "925–960 °C vs 620 °C catalyst limit", "reported", "Case-study data used to train the surrogate"),
     # Held back until reconciled (not rendered):
@@ -153,7 +153,7 @@ dict(
   card_fig=dict(pos="58% 50%"),
   title="Green Urea Plant Design",
   subtitle="A urea plant using captured CO₂ and green ammonia, simulated independently in two process simulators",
-  overview=("A Design III team project: a 1,000 t/d urea plant at Aliağa, İzmir, based on the Bosch–Meiser process and fed with captured CO₂ and green ammonia. "
+  overview=("A Design III team project: a full plant design for 41,667 kg/h of urea (1,000 t/d) at Aliağa, İzmir, based on the Bosch–Meiser process and fed with captured CO₂ and green ammonia. "
             "The process was simulated independently in AVEVA Process Simulation and in Aspen Plus by two team members."),
   meta=[("m.type","Team project (5 members) · Design III"),
         ("m.advisor","Prof. Dr. Musa Büyükada"),
@@ -175,9 +175,18 @@ dict(
           "<li><b>Cross-check:</b> an independently built Aspen Plus model of the same plant (teammate).</li>"
           "<li><b>Equipment design (my work):</b> hand calculations for a cooler and other equipment, the vacuum system and the prilling tower / granulator U-101.</li></ul>"),
   results=[
-    ("Plant capacity (design basis)", "1,000 t/d urea", "reported", "Project design basis"),
+    ("Plant capacity", "41,667 kg/h urea (693.75 kmol/h)", "reported", "Design basis: 1,000 t/d, 330 days per year"),
+    ("Fresh feeds", "CO₂ 30,840 kg/h · NH₃ 23,868 kg/h", "reported", "Design basis at 99 % overall plant efficiency: 700.8 and 1,401.5 kmol/h"),
+    ("Synthesis loop", "15,000 kPa, 190 °C; reactor 60.5 m³", "reported", "Plug-flow reactor, 1.65 m ID × 19.8 m (Design III report §4.1)"),
+    ("Urea product in my AVEVA model", "41,610 kg/h", "reported", "AVEVA flowsheet, Fig. GU.2: 99.9 % of the design target"),
+    ("Cooler duty and size", "1,305 kW; 186 tubes (43.9 m²)", "reported", "Hand sizing, Design III report §6.2: 25 mm tubes × 3.0 m, tempered water 60 → 65 °C"),
+    ("Vacuum decomposer", "2.03 m ID × 7.0 m", "reported", "Two vacuum stages at 25 kPa and 2 kPa (absolute), kept below 140 °C"),
+    ("Prilling tower U-101", "10.2 m ID × 34.5 m", "reported", "2 mm prills cooled to 45 °C (Design III report §7.2)"),
+    ("CO₂ compressor power", "3,145 kW (hand) · 2,863 kW (Aspen)", "reported", "4 stages, Design III report §3.1"),
+    ("Economics (team, Aspen Process Economic Analyzer)", "Capital 28.1 M USD · IRR 28.4 % · payback 3.65 years", "reported", "Design III report §8"),
   ],
-  findings=("<p class='note'>Simulation results and equipment sizes will be added here after they are checked against the final design report.</p>"),
+  findings=("<p>The cooler is the clearest design decision in the plant. Ordinary cooling water at 30 °C would chill the tube walls below the urea "
+            "crystallisation point and block the tubes, so the design uses tempered water at 60 → 65 °C to bring the stream from 120 °C to 90 °C at 25 kPa.</p>"),
   figures=[
     dict(n="GU.1", src="assets/img/projects/green-urea/pfd.webp", ratio="free", wide=True, label="PFD",
          caption="Process flow diagram of the green urea plant (Design III team document): CO₂ compressor train K-101, NH₃ pump P-101, synthesis reactor R-101, high-pressure stripper C-101, low-pressure decomposer V-101, vacuum flash separator V-102 and prilling tower / granulator U-101.",
@@ -207,27 +216,32 @@ dict(
             "anaerobic digestion to biogas, steam methane reforming in a plug-flow reactor, and purification to a hydrogen product. "
             "It is an academic feasibility and design project, not a published research paper or a commercial installation."),
   meta=[("m.type","Team project · Chemical Engineering Design I &amp; II (two semesters)"),
-        ("m.role","Complete AVEVA process simulation"),
+        ("m.role","Economic analysis and reactor sizing (Design I); complete AVEVA process simulation (Design II)"),
         ("m.software","AVEVA Process Simulation (my model) · Aspen Plus (a teammate's model) · Excel")],
   objective=("<p>Decide whether hydrogen-rich gas from small-cattle manure is technically and economically viable, and if so, design the process.</p>"),
   process=("<ol class='steps'><li>Collection and preparation of cattle manure.</li>"
            "<li>Anaerobic digestion to generate biogas.</li>"
            "<li>Biogas processing and methane utilisation.</li>"
-           "<li>Steam methane reforming in a plug-flow reactor (PFR).</li>"
+           "<li>Steam methane reforming in a plug-flow reactor (PFR), then high- and low-temperature water-gas shift.</li>"
            "<li>Downstream gas processing.</li>"
            "<li>Hydrogen purification.</li></ol>"),
-  mine=("<p>I independently developed the <b>complete process simulation in AVEVA Process Simulation</b>.</p>"),
+  mine=("<p><b>Design I:</b> I carried out the <b>economic analysis</b> (capital and operating cost estimates with CEPCI-scaled cost correlations) and contributed to the <b>reactor design</b>.</p>"
+        "<p><b>Design II:</b> I independently developed the <b>complete process simulation in AVEVA Process Simulation</b>, which was used to cross-check the high-pressure gas separation and the overall material balance.</p>"),
   team=("<p>A teammate developed the corresponding simulation in <b>Aspen Plus</b>. Across the two semesters the team worked on:</p>"
-        "<p><b>First semester:</b> market research, technical feasibility assessment, economic analysis, project viability and payback-period calculations.</p>"
+        "<p><b>First semester:</b> market research, manure availability in Bolu, technical feasibility and the design of the digestion, compression, heat-exchange and reactor sections.</p>"
         "<p><b>Second semester:</b> full chemical process design, process simulation, and equipment and process development.</p>"),
   method=("<ul class='pts'><li><b>Simulation (my work):</b> complete AVEVA Process Simulation flowsheet from biogas to purified hydrogen, including the PFR reformer and the downstream train.</li>"
           "<li><b>Cross-check:</b> an independent Aspen Plus model (teammate).</li>"
-          "<li><b>Economics (team):</b> preliminary economic analysis and payback-period calculation.</li></ul>"),
+          "<li><b>Economics (my work, Design I):</b> equipment cost estimates scaled with CEPCI, installation factors and operating costs.</li></ul>"),
   results=[
-    ("Payback period (preliminary economic analysis)", "≈ 2 years", "reported", "First-semester feasibility study"),
-    ("Final hydrogen purity", "≈ 99 %", "reported", "Simulation output; the purity basis is being confirmed"),
+    ("Manure feed basis, Bolu Province", "34,039 kg/h (299,000 t/year)", "reported", "Design I: 130,000 small cattle × 230 lb × 10 t per 1,000 lb per year"),
+    ("Reactor volumes", "Reformer 17 m³ · HT shift 12 m³ · LT shift 9 m³", "reported", "Design I reactor design; shift stages at about 350 °C and 200 °C"),
+    ("Biogas compression", "110 → 2,500 kPa", "reported", "Design I pipeline and compressor design"),
+    ("Purification feed (syngas after shift)", "600 kmol/h at 300 °C, 2,096 kPa", "reported", "Design II basis: 65 % H₂, 15 % CO₂, 18 % H₂O, 1.7 % CO (mol)"),
+    ("Hydrogen product in my AVEVA model", "99.5 mol % H₂; 380.5 kmol/h (801 kg/h)", "reported", "AVEVA product stream at 1,879 kPa and 42 °C (Design II report, p. 50)"),
+    ("Purification equipment", "Cooler 417 m² · MEA absorber 0.75 m × 5.6 m packing · PSA beds 0.91 m × 3.64 m", "reported", "Design II report §2–5"),
   ],
-  findings=("<p class='note'>The purity basis and supporting evidence are being confirmed against the final simulation files before any further figures are published.</p>"),
+  findings="",
   figures=[
     # BS.1 is INTERIM: the screenshot shows solver warning icons and an unclear "H2.z[N2] 0.994211" label.
     # It is marked "to be replaced" on the page and kept off the homepage card. Replace the file, then delete interim=True.
@@ -259,7 +273,7 @@ dict(
   meta=[("m.type","Graduation Project I"),("m.period","January 2026"),("m.advisor","Dr. Özlem Ateş Duru"),
         ("m.software","AVEVA Process Simulation (dynamic) · MATLAB (cycle-data checks)")],
   objective=("<p>Build a dynamic PSA model that reaches cyclic steady state with a closed mass balance, so that it can later be optimised and connected to plant data as a digital twin.</p>"),
-  process=("<p>Two-bed Skarstrom cycle for a CH₄/CO₂ (60/40) feed on zeolite 13X: adsorption at 8 bar, blowdown to about 1 bar, purge and repressurisation, with the beds alternating.</p>"),
+  process=("<p>Two-bed Skarstrom cycle for a CH₄/CO₂ (60/40) feed on zeolite 13X: adsorption at 800 kPa, blowdown to about 100 kPa, purge and repressurisation, with the beds alternating.</p>"),
   mine=("<p>I built the two-bed PSA model in AVEVA Process Simulation, ran it to cyclic steady state, exported the cycle data and checked the mass balance in MATLAB.</p>"),
   team=None,
   method=("<ul class='pts'><li>1-D packed-bed model with linear-driving-force kinetics, extended Langmuir isotherms and Ergun pressure drop.</li>"
