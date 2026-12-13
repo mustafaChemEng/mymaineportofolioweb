@@ -230,7 +230,7 @@ dict(
   team=("<p>A teammate developed the corresponding simulation in <b>Aspen Plus</b>. Across the two semesters the team worked on:</p>"
         "<p><b>First semester:</b> market research, manure availability in Bolu, technical feasibility and the design of the digestion, compression, heat-exchange and reactor sections.</p>"
         "<p><b>Second semester:</b> full chemical process design, process simulation, and equipment and process development.</p>"),
-  method=("<ul class='pts'><li><b>Simulation (my work):</b> complete AVEVA Process Simulation flowsheet from biogas to purified hydrogen, including the PFR reformer and the downstream train.</li>"
+  method=("<ul class='pts'><li><b>Simulation (my work):</b> complete AVEVA Process Simulation flowsheet from biogas to purified hydrogen: three plug-flow reactors (steam reformer, high-temperature shift and low-temperature shift), then the cooler, knock-out drum, MEA absorber and PSA.</li>"
           "<li><b>Cross-check:</b> an independent Aspen Plus model (teammate).</li>"
           "<li><b>Economics (my work, Design I):</b> equipment cost estimates scaled with CEPCI, installation factors and operating costs.</li></ul>"),
   results=[
