@@ -120,8 +120,8 @@ dict(
   results=[
     ("Heat exchangers in the integrated network", "14 (E1–E14)", "checked", "AVEVA heat-exchanger network flowsheet"),
     ("Methanation reactors", "4 adiabatic stages", "checked", "Fig. PM.1"),
-    ("Design capacity: target vs current flowsheet", "target 10,000 Nm³/h; current flowsheet ≈ 2,040 Nm³/h (1,455 kg/h), being reconciled", "checked", "Design basis; AVEVA product stream S_036 (Fig. PM.5, sheet 4)"),
-    ("Compressor power, intercooler outlet 120 → 80 °C (2,500 kPa)", "12.12 → 11.71 MW (≈ 400 kW, ≈ 3 %)", "checked", "AVEVA case study, grid 2 (Fig. PM.4)"),
+    ("Production capacity, methane-rich product gas", "≈ 2,040 Nm³/h (1,455 kg/h) from ≈ 4,005 kg/h CO₂ at H₂:CO₂ = 4:1", "checked", "AVEVA product stream S_036 (Fig. PM.5, sheet 4)"),
+    ("Compressor power, intercooler outlet 120 → 80 °C (2,500 kPa)", "≈ 3.3 % lower", "checked", "AVEVA case study, grid 2 (Fig. PM.4)"),
     ("Methane purity of the product", "98.5–98.8 mol % CH₄", "reported", "AVEVA case study, grid 1"),
     ("Reactor 1 outlet, feed-temperature runs before the recycle change", "925–961 °C vs 620 °C catalyst limit", "checked", "AVEVA case study, grid 3, feed 320–360 °C (Fig. PM.3)"),
     ("Reactor 1 outlet, base design with 70 % recycle", "606 °C, below the 620 °C limit", "checked", "P&amp;ID sheet 4 (Fig. PM.5)"),
@@ -132,7 +132,7 @@ dict(
   findings=("<p>The case-study data used to train the surrogate model showed first-reactor outlet temperatures of 925–961 °C in every run of the feed-temperature grid, far above a 620 °C catalyst limit. "
             "Tracing it back showed that the recycle split drives the exotherm. Raising the recycle to 70 % of the Reactor 1 outlet brought the base design down to 606 °C, "
             "and the P&amp;ID adds a 620 °C high-high alarm on every bed (Fig. PM.5). Lowering the intercooling temperature reduced compressor power by about 3 % at the reported product purity.</p>"
-            "<p>Open point: the current flowsheet produces 1,455 kg/h of methane-rich gas, about 2,040 Nm³/h, against the 10,000 Nm³/h design target. Reconciling the two is the next step.</p>"),
+            "<p>Open point: the absolute duties in the case-study export (compressor work and total cooling) are larger than a hand energy balance gives for 2,040 Nm³/h, so this page reports the relative saving only until the model is re-checked.</p>"),
   figures=[
     dict(n="PM.1", src="assets/img/ptm-flowsheet.webp", ratio="free", wide=True, label="AVEVA flowsheet",
          caption="Integrated plant flowsheet in AVEVA Process Simulation: electrolyser, compression train, four methanation reactors and utility headers.",
@@ -143,8 +143,8 @@ dict(
          caption="Reactor 1 outlet temperature across the feed-temperature grid: 925–961 °C in every run, against a 620 °C catalyst limit. These runs came before the recycle was raised to 70 %.", source="AVEVA case study, grid 3",
          alt="Line chart: reactor 1 outlet temperature rises from 925 to 961 °C as feed temperature rises from 320 to 360 °C, all far above the 620 °C limit"),
     dict(n="PM.4", src="assets/img/projects/power-to-methane/results.webp", ratio="16x10", label="Compressor power vs intercooler temperature",
-         caption="Total compressor power falls from 12.12 MW to 11.71 MW as the intercooler HX3 outlet drops from 120 °C to 80 °C.", source="AVEVA case study, grid 2",
-         alt="Line chart: total compressor power falls linearly from 12.12 MW at 120 °C to 11.71 MW at 80 °C intercooler outlet"),
+         caption="Compressor power falls by 3.3 %, relative to the 120 °C case, as the intercooler HX3 outlet drops from 120 °C to 80 °C.", source="AVEVA case study, grid 2",
+         alt="Line chart: compressor power falls linearly to 96.7 % of the 120 °C case at an 80 °C intercooler outlet"),
     dict(n="PM.5", src="assets/img/projects/power-to-methane/pid-set.webp", ratio="free", wide=True, label="P&ID set",
          caption="Preliminary P&amp;ID set, rev. A (4 Dec 2026), issued for review, not for construction. Sheets: electrolysis and H₂/O₂ treatment; DAC-TVSA; feed mixing and three-stage compression; methanation R1–R4 and product knock-out. Base design with 70 % recycle: R1–R4 outlets 606 / 507 / 436 / 383 °C. Controls in blue are proposals for the dynamic model. Full-size PDF linked below.", source="My P&amp;ID, drawn from the AVEVA flowsheet data",
          alt="Four P&ID sheets of the Power-to-Methane plant: electrolysis, direct air capture beds, three-stage compression, and four methanation reactors with temperature alarms"),
