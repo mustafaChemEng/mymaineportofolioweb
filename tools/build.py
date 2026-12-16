@@ -335,6 +335,9 @@ def build_home():
     summit_fig = figure(dict(n="", src="assets/img/plastifay-visit.webp", ratio="4x3", caption=en("summit.cap"),
                              alt="Students in hard hats and safety vests outside the GEBKİM Plastifay plant"), r, "cover")
     summit_fig = summit_fig.replace(f'<figcaption>{en("summit.cap")}</figcaption>', f'<figcaption data-i18n="summit.cap">{en("summit.cap")}</figcaption>')
+    cop_fig = figure(dict(n="", src="assets/img/gubretas-visit.webp", ratio="4x3", caption=en("cop.cap"),
+                          alt="Group of students in hard hats and safety vests inside the Gübretaş fertiliser storage hall"), r, "cover")
+    cop_fig = cop_fig.replace(f'<figcaption>{en("cop.cap")}</figcaption>', f'<figcaption data-i18n="cop.cap">{en("cop.cap")}</figcaption>')
     out.append(f"""<section class="section"><div class="wrap">
 <div class="lead-feature">{aiche_fig}
 <div>{tx("aiche.when", "p", "when")}{tx("aiche.t", "h3")}{tx("aiche.role", "p", "role")}{tx("aiche.p", "p")}</div></div>
@@ -342,8 +345,8 @@ def build_home():
 <div>{tx("summit.when", "p", "when")}{tx("summit.t", "h3")}{tx("summit.role", "p", "role")}
 <ul class="pts">{tx("summit.li1", "li")}{tx("summit.li2", "li")}{tx("summit.li3", "li")}</ul></div>{summit_fig}</div>
 <div class="acts">
-<article class="act">{tx("cop.when", "p", "when")}{tx("cop.t", "h3")}{tx("cop.role", "p", "role")}
-<ul class="pts">{tx("cop.li1", "li")}{tx("cop.li2", "li")}</ul></article>
+<article class="act">{cop_fig}{tx("cop.when", "p", "when")}{tx("cop.t", "h3")}{tx("cop.role", "p", "role")}
+<ul class="pts">{tx("cop.li1", "li")}{tx("cop.li2", "li")}{tx("cop.li3", "li")}</ul></article>
 <article class="act">{tx("sports.when", "p", "when")}{tx("sports.t", "h3")}{tx("sports.role", "p", "role")}{tx("sports.p", "p")}</article>
 </div></div></section>""")
 
