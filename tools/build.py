@@ -7,7 +7,7 @@
 Pages written: index.html, projects.html, projects/<slug>.html, blog.html, 404.html.
 Do not edit those HTML files by hand: edit content/*.py (or this file) and rebuild.
 """
-import json, os, sys, html, re
+import datetime, json, os, sys, html, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -16,7 +16,9 @@ from content.projects import PROJECTS, HOME, SMALL  # noqa: E402
 
 LEGACY = json.load(open(os.path.join(ROOT, "content", "i18n_legacy.json"), encoding="utf-8"))
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
-SITE = "https://mustafaeng.tech/"
+# The one place the public address is set. Free GitHub Pages address for now;
+# when a custom domain is bought, change this line, add a CNAME file and rebuild.
+SITE = "https://mustafachemeng.github.io/mymaineportofolioweb/"
 EMAIL = "mustafa.a.y.adam@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/mustafa-a-y-adam/"
 GITHUB = "https://github.com/mustafaChemEng"
@@ -596,6 +598,17 @@ def build_i18n():
 """
 
 
+# ---------------------------------------------------------------- sitemap
+def build_sitemap():
+    day = datetime.date.today().isoformat()
+    urls = [("", "1.00"), ("projects.html", "0.90")]
+    urls += [(f"projects/{p['slug']}.html", "0.80") for p in PROJECTS]
+    urls += [("blog.html", "0.60")]
+    rows = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{day}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n")
+
+
 # ---------------------------------------------------------------- main
 def write(rel, text):
     path = os.path.join(ROOT, rel)
@@ -612,6 +625,8 @@ def main():
     write("blog.html", build_notes())
     write("404.html", build_404())
     write("assets/js/i18n.js", build_i18n())
+    write("sitemap.xml", build_sitemap())
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     print(f"built {3 + len(PROJECTS) + 1} pages, {len(USED_KEYS)} interface keys, {len(LEGACY_EN)} legacy keys")
     if "--check" in sys.argv:
         missing = [k for k in USED_KEYS if not (S[k][1] and S[k][2])]
