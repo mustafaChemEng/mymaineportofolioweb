@@ -72,7 +72,7 @@ dict(
          alt="Closed-loop run: the PI controller opens the valve and holds the level, then tracks a set-point step at 600 s."),
     dict(n="DT.4", src="assets/img/projects/digital-twin/pid.webp", ratio="free", label="P&amp;ID",
          caption="P&amp;ID of T-101. Built and tested: level loop LT/LIC-101. Next stage, designed but not yet run: temperature loop TT/TIC-201 and TV-201, with feed-forward from TT-101.",
-         alt="P&amp;ID of jacketed tank T-101 with the level loop and the planned temperature loop"),
+         alt="P&ID of jacketed tank T-101 with the level loop and the planned temperature loop"),
     dict(n="DT.5", src="assets/img/projects/digital-twin/architecture.webp", ratio="free", label="Architecture diagram",
          caption="Twin architecture: AVEVA Process Simulation, Python loop, SQLite and live dashboard. The temperature PI and feed-forward block is the next stage, not yet run.",
          alt="Architecture of the AVEVA and Python digital twin"),
@@ -108,7 +108,8 @@ dict(
            "<li><b>Heat integration:</b> a heat exchanger network that uses reactor and compressor heat for feed preheating and DAC regeneration.</li></ol>"),
   mine=("<p>I joined the team after the initial groundwork had begun. I independently developed the <b>complete integrated process simulation in AVEVA Process Simulation</b>, "
         "taking responsibility for the simulation workflow from the initial software setup and model development through to completion.</p>"
-        "<p>I also carried out supporting engineering hand calculations for process and equipment design.</p>"),
+        "<p>I also carried out supporting engineering hand calculations for process and equipment design.</p>"
+        "<p>I drew the preliminary P&amp;ID set from the flowsheet data: four sheets to ANSI/ISA-5.1, with a 620 °C high-high temperature alarm on every methanation bed (Fig. PM.5).</p>"),
   team=("<p>My teammates established the initial project requirements and completed most of the initial Excel calculations and material balances, "
         "which were the starting point for the simulation. Everything on this page that is not listed under “My contribution” is shown as team work.</p>"),
   method=("<ul class='pts'>"
@@ -119,16 +120,19 @@ dict(
   results=[
     ("Heat exchangers in the integrated network", "14 (E1–E14)", "checked", "AVEVA heat-exchanger network flowsheet"),
     ("Methanation reactors", "4 adiabatic stages", "checked", "Fig. PM.1"),
-    ("Design capacity", "10,000 Nm³/h", "reported", "Design basis: planned product flow rate"),
+    ("Design capacity: target vs current flowsheet", "target 10,000 Nm³/h; current flowsheet ≈ 2,040 Nm³/h (1,455 kg/h), being reconciled", "checked", "Design basis; AVEVA product stream S_036 (Fig. PM.5, sheet 4)"),
     ("Compressor power, intercooler outlet 120 → 80 °C (2,500 kPa)", "12.12 → 11.71 MW (≈ 400 kW, ≈ 3 %)", "checked", "AVEVA case study, grid 2 (Fig. PM.4)"),
     ("Methane purity of the product", "98.5–98.8 mol % CH₄", "reported", "AVEVA case study, grid 1"),
-    ("Reactor 1 outlet, every feed-temperature run", "925–961 °C vs 620 °C catalyst limit", "checked", "AVEVA case study, grid 3, feed 320–360 °C (Fig. PM.3)"),
+    ("Reactor 1 outlet, feed-temperature runs before the recycle change", "925–961 °C vs 620 °C catalyst limit", "checked", "AVEVA case study, grid 3, feed 320–360 °C (Fig. PM.3)"),
+    ("Reactor 1 outlet, base design with 70 % recycle", "606 °C, below the 620 °C limit", "checked", "P&amp;ID sheet 4 (Fig. PM.5)"),
     # Held back until reconciled (not rendered):
     ("Total heat recovery", "67.28 MW", "hold", "Conflicts with TotalDuty 67.97 MW on the network flowsheet and a water-side check of about 76.7 MW"),
     ("Hot utility requirement", "zero", "hold", "Conflicts with a 67.28 MW heater duty in the earlier network"),
   ],
   findings=("<p>The case-study data used to train the surrogate model showed first-reactor outlet temperatures of 925–961 °C in every run of the feed-temperature grid, far above a 620 °C catalyst limit. "
-            "Tracing it back showed that the recycle split drives the exotherm, so the recycle loop needs tight control. Lowering the intercooling temperature reduced compressor power by about 3 % at the reported product purity.</p>"),
+            "Tracing it back showed that the recycle split drives the exotherm. Raising the recycle to 70 % of the Reactor 1 outlet brought the base design down to 606 °C, "
+            "and the P&amp;ID adds a 620 °C high-high alarm on every bed (Fig. PM.5). Lowering the intercooling temperature reduced compressor power by about 3 % at the reported product purity.</p>"
+            "<p>Open point: the current flowsheet produces 1,455 kg/h of methane-rich gas, about 2,040 Nm³/h, against the 10,000 Nm³/h design target. Reconciling the two is the next step.</p>"),
   figures=[
     dict(n="PM.1", src="assets/img/ptm-flowsheet.webp", ratio="free", wide=True, label="AVEVA flowsheet",
          caption="Integrated plant flowsheet in AVEVA Process Simulation: electrolyser, compression train, four methanation reactors and utility headers.",
@@ -136,13 +140,17 @@ dict(
     dict(n="PM.2", src="assets/img/projects/power-to-methane/hen.webp", ratio="16x10", label="Heat exchanger network",
          caption="Cooling-water and heat-recovery network E1–E14 in AVEVA Process Simulation, after integration. On-screen values are working values, not reported results.", source="AVEVA PS"),
     dict(n="PM.3", src="assets/img/projects/power-to-methane/reactor-limit.webp", ratio="16x10", label="Reactor 1 temperature vs catalyst limit",
-         caption="Reactor 1 outlet temperature across the feed-temperature grid: 925–961 °C in every run, against a 620 °C catalyst limit.", source="AVEVA case study, grid 3",
+         caption="Reactor 1 outlet temperature across the feed-temperature grid: 925–961 °C in every run, against a 620 °C catalyst limit. These runs came before the recycle was raised to 70 %.", source="AVEVA case study, grid 3",
          alt="Line chart: reactor 1 outlet temperature rises from 925 to 961 °C as feed temperature rises from 320 to 360 °C, all far above the 620 °C limit"),
     dict(n="PM.4", src="assets/img/projects/power-to-methane/results.webp", ratio="16x10", label="Compressor power vs intercooler temperature",
          caption="Total compressor power falls from 12.12 MW to 11.71 MW as the intercooler HX3 outlet drops from 120 °C to 80 °C.", source="AVEVA case study, grid 2",
          alt="Line chart: total compressor power falls linearly from 12.12 MW at 120 °C to 11.71 MW at 80 °C intercooler outlet"),
+    dict(n="PM.5", src="assets/img/projects/power-to-methane/pid-set.webp", ratio="free", wide=True, label="P&ID set",
+         caption="Preliminary P&amp;ID set, rev. A (4 Dec 2026), issued for review, not for construction. Sheets: electrolysis and H₂/O₂ treatment; DAC-TVSA; feed mixing and three-stage compression; methanation R1–R4 and product knock-out. Base design with 70 % recycle: R1–R4 outlets 606 / 507 / 436 / 383 °C. Controls in blue are proposals for the dynamic model. Full-size PDF linked below.", source="My P&amp;ID, drawn from the AVEVA flowsheet data",
+         alt="Four P&ID sheets of the Power-to-Methane plant: electrolysis, direct air capture beds, three-stage compression, and four methanation reactors with temperature alarms"),
   ],
-  refs=[("Code: mustafaChemEng/PtM-Thermal-ML-Optimization (surrogate model and case-study data)", "https://github.com/mustafaChemEng/PtM-Thermal-ML-Optimization"),
+  refs=[("P&amp;ID set, rev. A (PDF, A1, 6.9 MB)", "../assets/docs/ptm-pid-set-revA.pdf"),
+        ("Code: mustafaChemEng/PtM-Thermal-ML-Optimization (surrogate model and case-study data)", "https://github.com/mustafaChemEng/PtM-Thermal-ML-Optimization"),
         ("Note: A 960 °C warning hidden in the case-study data", "../blog.html#ptm-960")],
 ),
 # =====================================================================================
@@ -203,7 +211,9 @@ dict(
   slug="bio-smr", anchor="biosmr", code="BS", extra_anchors=["syngas"],
   kind="team", period="Design I & II",
   card_title="Bio-SMR: Cattle Manure to Hydrogen", card_key="bio",
-  card_fig=dict(pos="45% 50%"),
+  # Card shows the gas cooler / knock-out drum region of the interim AVEVA screenshot until the
+  # full flowsheet export (three PFRs) arrives; the case page still marks BS.1 as interim.
+  card_fig=dict(pos="30% 50%", interim=False),
   title="Bio-SMR: Cattle Manure-to-Hydrogen Process",
   subtitle="Two-semester academic feasibility and process design project",
   overview=("The project investigated the technical and economic feasibility of producing hydrogen-rich gas from small-cattle manure: "
@@ -242,10 +252,6 @@ dict(
     dict(n="BS.1", src="assets/img/syngas-aveva.webp", ratio="free", wide=True, label="AVEVA flowsheet", interim=True,
          caption="Downstream gas processing and hydrogen purification section in AVEVA Process Simulation: syngas cooler, knock-out drum, absorber and PSA unit.",
          alt="AVEVA flowsheet of syngas cooling, knock-out drum, absorber and PSA for hydrogen recovery"),
-    dict(n="BS.2", src="assets/img/projects/bio-smr/overall-pfd.webp", ratio="free", wide=True, label="Overall process flow diagram",
-         caption="Simplified overall process flow diagram from the Design I report (team figure): digestion, biogas scrubbing, steam reformer, high- and low-temperature shift reactors and hydrogen separation.",
-         source="Design I report",
-         alt="Simplified process flow diagram: manure grinding and digestion, CO2 and H2S scrubbers, SMR, HTS and LTS reactors, H2 and CO2 sorption"),
   ],
   refs=[("Related code: mustafaChemEng/Syngas-Production-Process", "https://github.com/mustafaChemEng/Syngas-Production-Process")],
 ),
