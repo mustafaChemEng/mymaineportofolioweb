@@ -213,7 +213,7 @@ def card(p, root, feature=False):
     href = f"{root}projects/{p['slug']}.html"
     ck = p.get("card_key")
     title = tx(f"{ck}.t") if ck else esc(p["card_title"])
-    body = tx(f"{ck}.p", "p") if ck else f"<p>{esc(p['overview'].split('. ')[0])}.</p>"
+    body = tx(f"{ck}.p", "p") if ck else f"<p>{esc(p['overview'].split('. ')[0].rstrip('.'))}.</p>"
     mine = ""
     if ck and f"{ck}.mine" in S:
         mine = f'<p class="mine">{tx("card.mine", "b")} {tx(ck + ".mine")}</p>'
@@ -309,7 +309,7 @@ def build_home():
         ("control", "Python · AVEVA dynamics · MATLAB/Simulink (supporting)",
          [P("digital-twin", "Digital twin")]),
         ("twin", "Python · AVEVA Scripting Interface (.NET) · SQLite",
-         [P("digital-twin", "Digital twin"), P("biogas-psa", "Biogas PSA (model basis)")]),
+         [P("digital-twin", "Digital twin")]),
         ("auto", "Python · SQLite · matplotlib · Streamlit",
          [P("digital-twin", "Digital twin")]),
     ]
