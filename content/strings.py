@@ -138,11 +138,9 @@ S = {
              "AVEVA simülasyonunun tamamını bağımsız olarak geliştirdim. Aspen Plus sürümünü bir takım arkadaşım kurdu.",
              "طوّرت محاكاة AVEVA كاملةً بشكل مستقل، وبنى زميل في الفريق نسخة Aspen Plus."),
 "psa.t": ("Biogas Upgrading by Pressure Swing Adsorption", "Basınç Salınımlı Adsorpsiyonla Biyogaz İyileştirme", "ترقية الغاز الحيوي بالامتزاز بتأرجح الضغط"),
-"psa.p": ("A dynamic two-bed PSA model on zeolite 13X that separates CO₂ from methane, run to cyclic steady state as the basis for a future digital twin. Graduation Project I.",
-          "CO₂'yi metandan ayıran, zeolit 13X üzerinde dinamik iki yataklı bir PSA modeli; gelecekteki bir dijital ikizin temeli olarak çevrimsel kararlı duruma kadar çalıştırıldı. Bitirme Projesi I.",
-          "نموذج ديناميكي لوحدة PSA بطبقتين من الزيوليت 13X يفصل ثاني أكسيد الكربون عن الميثان، شُغّل حتى الحالة المستقرة الدورية أساسًا لتوأم رقمي مستقبلي. مشروع التخرج I."),
-
-# ---- 03 capabilities ----------------------------------------------------------
+"psa.p": ("A dynamic two-bed PSA model on zeolite 13X in AVEVA Process Simulation, with the four-step Skarstrom cycle scripted as valve sequences. The pressure swing works; achieving the CH₄/CO₂ separation is the next step. Graduation Project I.",
+          "AVEVA Process Simulation'da zeolit 13X üzerinde dinamik iki yataklı bir PSA modeli; dört adımlı Skarstrom çevrimi vana dizileri olarak programlandı. Basınç salınımı çalışıyor; CH₄/CO₂ ayrımını sağlamak bir sonraki adım. Bitirme Projesi I.",
+          "نموذج ديناميكي لوحدة PSA بطبقتين من الزيوليت 13X في AVEVA Process Simulation، مع برمجة دورة سكارستروم ذات الخطوات الأربع كتسلسلات للصمامات. تأرجح الضغط يعمل، والخطوة التالية هي تحقيق فصل الميثان عن ثاني أكسيد الكربون. مشروع التخرج I."),
 "caps.h": ("Five engineering areas, each linked to evidence", "Her biri kanıta bağlı beş mühendislik alanı", "خمسة مجالات هندسية، لكل منها دليل"),
 "k.tools": ("Tools", "Araçlar", "الأدوات"),
 "k.evidence": ("Evidence", "Kanıt", "الدليل"),

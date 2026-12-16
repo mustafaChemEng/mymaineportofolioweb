@@ -255,30 +255,35 @@ dict(
   kind="neutral", tag="Graduation Project I", period="Jan 2026",
   card_title="Biogas Upgrading by Pressure Swing Adsorption", card_key="psa",
   title="Biogas Upgrading by Pressure Swing Adsorption",
-  subtitle="A dynamic two-bed PSA model as the basis for a digital twin",
+  subtitle="A dynamic two-bed PSA model in AVEVA Process Simulation: work in progress",
   overview=("Raw biogas is about 60 % methane and 40 % CO₂. A pressure swing adsorption (PSA) unit removes the CO₂ on zeolite while two beds take turns adsorbing and regenerating. "
-            "This project built a dynamic model of that unit and ran it to cyclic steady state."),
+            "I built a dynamic two-bed model of that unit in AVEVA Process Simulation and scripted its cycle. The pressure swing runs as designed; "
+            "the model does not yet separate methane from CO₂, and that is the next step."),
   meta=[("m.type","Graduation Project I"),("m.period","January 2026"),("m.advisor","Dr. Özlem Ateş Duru"),
-        ("m.software","AVEVA Process Simulation (dynamic) · MATLAB (cycle-data checks)")],
-  objective=("<p>Build a dynamic PSA model that reaches cyclic steady state with a closed mass balance, so that it can later be optimised and connected to plant data as a digital twin.</p>"),
-  process=("<p>Two-bed Skarstrom cycle for a CH₄/CO₂ (60/40) feed on zeolite 13X: adsorption at 800 kPa, blowdown to about 100 kPa, purge and repressurisation, with the beds alternating.</p>"),
-  mine=("<p>I built the two-bed PSA model in AVEVA Process Simulation, ran it to cyclic steady state, exported the cycle data and checked the mass balance in MATLAB.</p>"),
+        ("m.status","Model built · separation is the next step"),
+        ("m.software","AVEVA Process Simulation (dynamic) · MATLAB (cycle-data analysis)")],
+  objective=("<p>Build a dynamic PSA model that can later be optimised and connected to plant data as a digital twin.</p>"),
+  process=("<p>Two-bed Skarstrom cycle for a CH₄/CO₂ (60/40) feed on zeolite 13X. The cycle runs as four scripted steps: "
+           "pressurise bed 1 (30 s), bed 1 produces (20 s), pressurise bed 2 (30 s), bed 2 produces (20 s), while the other bed vents.</p>"),
+  mine=("<p>I built the two-bed PSA model in AVEVA Process Simulation, scripted the valve sequence as AVEVA scenarios, and exported the cycle data to MATLAB for analysis.</p>"),
   team=None,
   method=("<ul class='pts'><li>1-D packed-bed model with linear-driving-force kinetics, extended Langmuir isotherms and Ergun pressure drop.</li>"
-          "<li>Cycle data exported to MATLAB to check the global mass balance and analyse CO₂ breakthrough and bed working capacity.</li>"
+          "<li>Cycle control: each step is an AVEVA scenario that sets the supply, product and vent valve positions, then runs for a fixed time (Fig. PSA.2).</li>"
+          "<li>Cycle data exported to MATLAB for convergence and bed-loading analysis.</li>"
           "<li>Next stage, defined but not yet run: NSGA-II optimisation of purity, recovery and specific energy through the Python–AVEVA bridge.</li></ul>"),
   results=[
-    ("Cyclic steady state", "reached after about 40 cycles", "reported", "AVEVA cycle data"),
-    ("Global mass-balance error at cyclic steady state", "below 0.2 %", "reported", "MATLAB check of exported cycle data"),
+    ("Cycle", "4 scripted steps, 100 s per cycle", "checked", "AVEVA scenario editor (Fig. PSA.2)"),
+    ("Bed pressure swing in the AVEVA run", "about 150 ↔ 430 kPa, beds in antiphase", "checked", "AVEVA junction-pressure trend (Fig. PSA.1)"),
   ],
-  findings="",
+  findings=("<p>The pressure swing works: the two beds alternate between about 150 and 430 kPa. The product purity, however, stays near the 60 mol % methane of the feed, "
+            "so the beds are not yet adsorbing CO₂ selectively. Finding the cause in the bed model comes before any optimisation.</p>"),
   figures=[
-    dict(n="PSA.1", src="assets/img/projects/biogas-psa/flowsheet.webp", ratio="16x9", wide=True, label="AVEVA process flowsheet",
-         caption="Two-bed PSA flowsheet in AVEVA Process Simulation.", source="AVEVA PS"),
-    dict(n="PSA.2", src="assets/img/projects/biogas-psa/breakthrough.webp", ratio="16x10", label="Simulation results",
-         caption="CO₂ breakthrough and bed loading over a cycle.", source="AVEVA PS / MATLAB"),
-    dict(n="PSA.3", src="assets/img/projects/biogas-psa/cycle.webp", ratio="16x10", label="Technical diagram",
-         caption="Skarstrom cycle schedule for the two beds.", source="Technical diagram"),
+    dict(n="PSA.1", src="assets/img/projects/biogas-psa/pressure-trend.webp", ratio="free", wide=True, label="Pressure swing",
+         caption="Junction pressures of the two beds in the AVEVA run: each bed swings between about 150 and 430 kPa, in antiphase with the other.", source="AVEVA PS",
+         alt="AVEVA trend of two bed pressures alternating between about 150 and 430 kPa"),
+    dict(n="PSA.2", src="assets/img/projects/biogas-psa/cycle-step.webp", ratio="free", label="Scripted cycle step",
+         caption="Step 2 of the cycle in the AVEVA scenario editor: bed 1 produces while bed 2 vents; the scenario sets each valve, then runs for 20 s.", source="AVEVA PS",
+         alt="AVEVA scenario editor listing valve position commands for cycle step 2"),
   ],
   refs=[],
 ),
@@ -336,7 +341,7 @@ dict(
 ]
 
 # Homepage selection, in order (first one is the wide feature card).
-HOME = ["digital-twin", "power-to-methane", "green-urea", "bio-smr", "biogas-psa"]
+HOME = ["digital-twin", "power-to-methane", "green-urea", "bio-smr"]
 
 # Smaller tools on the projects page (existing, public GitHub repositories).
 SMALL = [

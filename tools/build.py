@@ -225,7 +225,9 @@ def card(p, root, feature=False):
              f'<p class="more"><a class="textlink" href="{href}">{tx("card.more")} <span class="arrow" aria-hidden="true"></span></a></p></div>')
     fig = f'<a href="{href}" tabindex="-1" aria-hidden="true">{card_figure(p, root)}</a>'
     cls = "card feature" if feature else "card"
-    return f'<article class="{cls}"{ids}>{extra}{fig}{inner}</article>'
+    # legacy anchors go inside the body so they never take a grid cell of the card
+    inner = inner.replace('<div class="body">', '<div class="body">' + extra, 1)
+    return f'<article class="{cls}"{ids}>{fig}{inner}</article>'
 
 
 def band(num, title_key, desc_key, anchor):
@@ -288,7 +290,8 @@ def build_home():
 
     # 02 projects
     out.append(band("02", "c2.t", "b2.d", "projects"))
-    cards = [card(BY_SLUG[s], r, feature=(i == 0)) for i, s in enumerate(HOME)]
+    # First card is the wide feature; with an even count the last card is wide too, so no card sits alone.
+    cards = [card(BY_SLUG[s], r, feature=(i == 0 or (len(HOME) % 2 == 0 and i == len(HOME) - 1))) for i, s in enumerate(HOME)]
     out.append(f"""<section class="section"><div class="wrap">
 <div class="split"><div>{tx("projects.h", "h3", "h2")}<div style="height:16px"></div>{tx("projects.intro", "p", "lead")}</div></div>
 <div class="cards">{"".join(cards)}</div>
